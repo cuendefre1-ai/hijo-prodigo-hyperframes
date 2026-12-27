@@ -19,13 +19,10 @@
   box-sizing: border-box;
 }
 
-/* Editorial story beat titles strictly inside 9:16 universal safe zone:
-   x: 132..876 (centered at 504 -> wait: 192..888 is centered at 540!)
-   Keeping left: 192px; width: 696px centers dead-center at x=540 while
-   staying strictly inside [120, 888] safe area! */
+/* Editorial story beat titles strictly inside 9:16 universal safe zone (x=192..888, y=305..480) */
 .story-title-band {
   position: absolute;
-  top: 308px;
+  top: 304px;
   left: 192px;
   width: 696px;
   text-align: center;
@@ -38,67 +35,54 @@
   font-size: 48px;
   font-weight: 600;
   line-height: 1.24;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   color: var(--warm-white);
   text-shadow:
-    0 3px 22px rgba(32, 33, 36, 0.72),
-    0 1px 4px rgba(32, 33, 36, 0.85);
+    0 4px 26px rgba(18, 22, 28, 0.86),
+    0 1px 4px rgba(18, 22, 28, 0.94);
 }
 
 .story-title.on-light {
   color: var(--deep-blue);
   text-shadow:
-    0 2px 18px rgba(248, 245, 240, 0.92),
-    0 1px 2px rgba(255, 253, 249, 0.95);
+    0 2px 20px rgba(248, 245, 240, 0.95),
+    0 1px 2px rgba(255, 253, 249, 0.98);
 }
 
 .story-title .gold {
-  color: #EED191;
+  color: #F0D496;
 }
 
 .story-title.on-light .gold {
-  color: #9A7228;
-}
-
-.story-subline {
-  font-family: var(--font-sans);
-  font-size: 32px;
-  font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: 0.01em;
-  color: var(--cream);
-  margin-top: 14px;
-  text-shadow:
-    0 2px 16px rgba(32, 33, 36, 0.78),
-    0 1px 3px rgba(32, 33, 36, 0.88);
+  color: #936B22;
 }
 
 .story-question {
   display: inline-block;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 40px;
+  font-size: 42px;
   font-weight: 500;
   line-height: 1.28;
-  color: var(--soft-gold);
+  color: #F0D496;
   letter-spacing: 0.01em;
   text-shadow:
-    0 3px 20px rgba(32, 33, 36, 0.88),
-    0 1px 4px rgba(32, 33, 36, 0.92);
+    0 4px 24px rgba(18, 22, 28, 0.92),
+    0 1px 4px rgba(18, 22, 28, 0.96);
 }
 
-/* Soft natural top & bottom gradient scrims so typography reads effortlessly on phone screens */
+/* Silky top & bottom cinematic gradient scrims */
 .scrim-top {
   position: absolute;
   top: 0;
   left: 0;
   width: 1080px;
-  height: 640px;
+  height: 650px;
   background: linear-gradient(
     to bottom,
-    rgba(24, 27, 32, 0.72) 0%,
-    rgba(24, 27, 32, 0.46) 52%,
-    rgba(24, 27, 32, 0) 100%
+    rgba(20, 25, 32, 0.76) 0%,
+    rgba(20, 25, 32, 0.44) 50%,
+    rgba(20, 25, 32, 0) 100%
   );
   z-index: 30;
   pointer-events: none;
@@ -109,12 +93,12 @@
   bottom: 0;
   left: 0;
   width: 1080px;
-  height: 920px;
+  height: 940px;
   background: linear-gradient(
     to top,
-    rgba(24, 27, 32, 0.80) 0%,
-    rgba(24, 27, 32, 0.50) 56%,
-    rgba(24, 27, 32, 0) 100%
+    rgba(20, 24, 30, 0.84) 0%,
+    rgba(20, 24, 30, 0.54) 54%,
+    rgba(20, 24, 30, 0) 100%
   );
   z-index: 30;
   pointer-events: none;
@@ -124,20 +108,12 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 74% 66% at 50% 48%,
-    rgba(32, 33, 36, 0) 48%,
-    rgba(32, 33, 36, 0.42) 100%
+    ellipse 72% 64% at 50% 46%,
+    rgba(20, 24, 30, 0) 46%,
+    rgba(20, 24, 30, 0.48) 100%
   );
   z-index: 32;
   pointer-events: none;
-}
-
-.scene-stage {
-  position: absolute;
-  inset: 0;
-  width: 1080px;
-  height: 1920px;
-  overflow: hidden;
 }
 
 .atmo-canvas {
