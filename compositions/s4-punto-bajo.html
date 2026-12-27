@@ -13,7 +13,7 @@
       inset: 0;
       width: 1080px;
       height: 1920px;
-      transform-origin: 540px 1020px;
+      transform-origin: 540px 980px;
     }
     #s4-title,
     #s4-question {
@@ -54,59 +54,74 @@
         ${Art.sharedDefs("s4")}
         <defs>
           <linearGradient id="s4-sky" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#223545" />
-            <stop offset="48%" stop-color="#4A606D" />
+            <stop offset="0%" stop-color="#1E3140" />
+            <stop offset="48%" stop-color="#485E6B" />
             <stop offset="82%" stop-color="#6E7C82" />
-            <stop offset="100%" stop-color="#494B4B" />
+            <stop offset="100%" stop-color="#454848" />
           </linearGradient>
           <linearGradient id="s4-field" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#5E635E" />
-            <stop offset="32%" stop-color="#4E4A45" />
-            <stop offset="100%" stop-color="#2B2A2B" />
+            <stop offset="0%" stop-color="#5B615C" />
+            <stop offset="32%" stop-color="#4A4641" />
+            <stop offset="100%" stop-color="#272729" />
           </linearGradient>
         </defs>
 
-        <!-- Overcast cold slate sky -->
         <rect x="0" y="0" width="1080" height="2250" fill="url(#s4-sky)" />
 
-        <!-- Drifting heavy overcast clouds -->
-        <g id="s4-clouds" opacity="0.45">
-          <ellipse cx="260" cy="610" rx="340" ry="72" fill="#253B4D" />
-          <ellipse cx="780" cy="680" rx="380" ry="82" fill="#324858" />
+        <!-- Background layer (receives subtle rack-focus softness on emotional push-in!) -->
+        <g id="s4-bg-layer">
+          <g id="s4-clouds">
+            ${Art.cloudBank({ x: 60, y: 610, scale: 1.25, fill: "#283D4E", rim: "#59717F", opacity: 0.56 })}
+            ${Art.cloudBank({ x: 580, y: 665, scale: 1.3, fill: "#304757", rim: "#657B87", opacity: 0.5 })}
+          </g>
+
+          <path d="M-80 1010 Q280 945 580 995 Q850 960 1160 1020 L1160 2250 L-80 2250 Z" fill="#445660" />
+          ${Art.cypressRow({
+            points: [
+              [140, 995, 0.72],
+              [172, 1002, 0.56],
+              [720, 998, 0.65],
+            ],
+            color: "#33434E",
+            opacity: 0.7,
+          })}
+          ${Art.oliveTree({ x: 895, y: 1030, scale: 0.66, flip: -1, shade: "cold", id: "s4-tree-far" })}
         </g>
 
-        <!-- Cold bleak distant hills & bare silhouette tree -->
-        <path d="M-80 1010 Q280 945 580 995 Q850 960 1160 1020 L1160 2250 L-80 2250 Z" fill="#465761" />
-        ${Art.oliveTree({ x: 895, y: 1030, scale: 0.65, flip: -1, shade: "cold", id: "s4-tree-far" })}
-
-        <!-- Muddy humble farmyard ground -->
         <path d="M-80 1055 Q340 1030 740 1060 Q950 1072 1160 1050 L1160 2250 L-80 2250 Z" fill="url(#s4-field)" />
-
-        <!-- Subtle cold misty puddle reflection -->
-        <ellipse cx="545" cy="1365" rx="260" ry="26" fill="#607D8B" opacity="0.22" />
+        <ellipse cx="545" cy="1365" rx="280" ry="28" fill="#607D8B" opacity="0.24" />
+        ${Art.grassTufts({
+          tufts: [
+            [86, 1235, 1.1],
+            [215, 1185, 0.9],
+            [880, 1225, 1.0],
+            [965, 1255, 1.15],
+          ],
+          color: "#434A47",
+          opacity: 0.62,
+        })}
 
         <!-- THE WEARY SON slumped behind the rustic wooden pen fence -->
         <g id="s4-son-pos" transform="translate(535, 1218) scale(1.06)">
-          ${Art.sonRig({ id: "s4-son", prefix: "s4", worn: true, hasBag: false, mood: "weary", facing: 1, rimColor: "#9AB1BE" })}
+          ${Art.sonRig({ id: "s4-son", prefix: "s4", worn: true, hasBag: false, mood: "weary", facing: 1, rimColor: "#9DB5C2" })}
         </g>
 
-        <!-- Wooden fence, trough & gentle stylized pig silhouettes -->
         ${Art.farmyardPigsAndTrough()}
       `;
 
       const canvas = document.getElementById("s4-atmo");
       const tl = gsap.timeline({ paused: true });
 
-      // Slow intimate camera push-in onto the weary Son (emotional weight!)
+      // Two-beat dramatic pacing: establish humble farmyard (0-4.2s) -> intimate push-in + subtle background focus rack (4.2-8.0s)!
       tl.fromTo(
         "#s4-camera",
         { scale: 1.0, y: 0 },
-        { scale: 1.13, y: 36, duration: 8.0, ease: "power1.inOut" },
+        { scale: 1.04, y: 10, duration: 4.2, ease: "power1.inOut" },
         0,
       );
-      tl.fromTo("#s4-clouds", { x: 0 }, { x: 64, duration: 8.0, ease: "none" }, 0);
+      tl.to("#s4-camera", { scale: 1.19, y: 52, duration: 3.75, ease: "power2.inOut" }, 4.22);
+      tl.fromTo("#s4-clouds", { x: 0 }, { x: 70, duration: 8.0, ease: "none" }, 0);
 
-      // Title -> Open Retention Question ("¿Volvería a ser recibido?") with clean tl.to exits!
       tl.fromTo(
         "#s4-title",
         { opacity: 0, filter: "blur(8px)", y: 12 },
@@ -124,7 +139,6 @@
 
       const clock = { t: 0 };
       function renderFrame(t) {
-        // Son slowly slumps his head & raises weary arms onto the fence rail / face
         const slump = Math.min(1, t / 5.2);
         const ease = slump * slump * (3 - 2 * slump);
 
@@ -133,27 +147,31 @@
         const fa = document.getElementById("s4-son-front-arm");
         const ba = document.getElementById("s4-son-back-arm");
         const cloak = document.getElementById("s4-son-cloak-back");
+        const bgLayer = document.getElementById("s4-bg-layer");
+
+        // Subtle depth-of-field background blur when focusing intimately on Son's repentance question
+        if (bgLayer) {
+          bgLayer.setAttribute("filter", t >= 4.4 ? "url(#s4-bg-blur)" : "");
+        }
 
         const breathe = Math.sin(t * 1.45) * 2.5;
         if (body) body.setAttribute("transform", `translate(0, ${(ease * 12 + breathe).toFixed(2)}) rotate(${(8 + ease * 7).toFixed(2)} 0 -150)`);
-        if (head) head.setAttribute("transform", `translate(2, -234) rotate(${(16 + ease * 18).toFixed(2)})`);
-        if (fa) fa.setAttribute("transform", `translate(-14, -212) rotate(${(-32 - ease * 36).toFixed(2)})`);
-        if (ba) ba.setAttribute("transform", `translate(12, -214) rotate(${(-24 - ease * 28).toFixed(2)})`);
-        if (cloak) cloak.setAttribute("transform", `translate(-8, -214) rotate(${(6 + Math.sin(t * 2.1) * 4).toFixed(2)})`);
+        if (head) head.setAttribute("transform", `translate(2, -236) rotate(${(16 + ease * 19).toFixed(2)})`);
+        if (fa) fa.setAttribute("transform", `translate(-14, -214) rotate(${(-32 - ease * 38).toFixed(2)})`);
+        if (ba) ba.setAttribute("transform", `translate(12, -216) rotate(${(-24 - ease * 30).toFixed(2)})`);
+        if (cloak) cloak.setAttribute("transform", `translate(-8, -218) rotate(${(6 + Math.sin(t * 2.1) * 4).toFixed(2)})`);
 
-        // Gentle subtle foraging motion on stylized pig silhouettes
         const p1 = document.getElementById("s4-pig-1");
         const p2 = document.getElementById("s4-pig-2");
         if (p1) p1.setAttribute("transform", `translate(335, 1300) rotate(${(Math.sin(t * 1.8) * 2.5).toFixed(2)})`);
         if (p2) p2.setAttribute("transform", `translate(765, 1312) scale(-0.92, 0.92) rotate(${(Math.cos(t * 1.5) * 2.2).toFixed(2)})`);
 
-        // Soft misty rain tapering gently right before the warm memory opens
-        const rainFade = t > 6.8 ? Math.max(0.15, 0.72 * (1 - (t - 6.8) / 1.4)) : 0.72;
+        const rainFade = t > 6.8 ? Math.max(0.15, 0.74 * (1 - (t - 6.8) / 1.4)) : 0.74;
         Atmo.draw(canvas, t, {
           seed: 404,
-          rain: { intensity: rainFade, color: "#C6D5DE", slant: -0.16 },
+          rain: { intensity: rainFade, color: "#C6D5DE", slant: -0.16, ripples: true },
           wind: { color: "#8BA2AF", intensity: 0.72, dir: 1 },
-          leaves: { count: 7, color: "#77716B", altColor: "#5C6D77", dir: 1, speed: 0.85, alpha: 0.55 },
+          leaves: { count: 8, color: "#77716B", altColor: "#5C6D77", dir: 1, speed: 0.85, alpha: 0.56 },
           shadowDrift: { alpha: 0.16, speed: 45 },
         });
       }

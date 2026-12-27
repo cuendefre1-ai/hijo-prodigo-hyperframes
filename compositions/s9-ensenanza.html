@@ -6,7 +6,7 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #253B4D;
+      background: #223647;
     }
     #s9-camera {
       position: absolute;
@@ -17,7 +17,7 @@
     }
     #s9-ending-card {
       position: absolute;
-      top: 300px;
+      top: 298px;
       left: 192px;
       width: 696px;
       text-align: center;
@@ -32,17 +32,17 @@
       letter-spacing: -0.015em;
       color: #FFFDF9;
       text-shadow:
-        0 4px 28px rgba(32, 33, 36, 0.78),
-        0 1px 4px rgba(32, 33, 36, 0.9);
+        0 4px 28px rgba(18, 22, 28, 0.84),
+        0 1px 4px rgba(18, 22, 28, 0.94);
     }
     #s9-main-msg .gold {
-      color: #D8B36A;
+      color: #F0D496;
     }
     #s9-divider {
-      width: 110px;
+      width: 118px;
       height: 2px;
       margin: 22px auto 18px auto;
-      background: linear-gradient(90deg, rgba(216, 179, 106, 0) 0%, #D8B36A 50%, rgba(216, 179, 106, 0) 100%);
+      background: linear-gradient(90deg, rgba(216, 179, 106, 0) 0%, #EED191 50%, rgba(216, 179, 106, 0) 100%);
     }
     #s9-scripture {
       font-family: var(--font-sans);
@@ -50,8 +50,8 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #D8B36A;
-      text-shadow: 0 2px 14px rgba(32, 33, 36, 0.85);
+      color: #F0D496;
+      text-shadow: 0 2px 16px rgba(18, 22, 28, 0.9);
     }
     #s9-final-question {
       margin-top: 28px;
@@ -62,8 +62,8 @@
       line-height: 1.28;
       color: #F8F5F0;
       text-shadow:
-        0 3px 20px rgba(32, 33, 36, 0.88),
-        0 1px 4px rgba(32, 33, 36, 0.94);
+        0 3px 22px rgba(18, 22, 28, 0.9),
+        0 1px 4px rgba(18, 22, 28, 0.95);
     }
   </style>
 
@@ -78,7 +78,6 @@
     <div class="scrim-bottom" data-layout-ignore="true"></div>
     <div class="cinema-vignette" data-layout-ignore="true"></div>
 
-    <!-- Final Teaching Card (Upper safe zone, completely clear of the final bottom caption!) -->
     <div id="s9-ending-card" data-hold="true">
       <div id="s9-main-msg" style="opacity: 0;">
         Siempre puedes <span class="gold">volver</span>.
@@ -86,7 +85,7 @@
       <div id="s9-divider" style="opacity: 0;"></div>
       <div id="s9-scripture" style="opacity: 0;">Lucas 15:11-32</div>
       <div id="s9-final-question" style="opacity: 0;">
-        ¿Hay algo a lo que necesitas <span style="color:#D8B36A;">volver</span>?
+        ¿Hay algo a lo que necesitas <span style="color:#F0D496;">volver</span>?
       </div>
     </div>
   </div>
@@ -100,25 +99,41 @@
         ${Art.sharedDefs("s9")}
         <defs>
           <linearGradient id="s9-sky" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#253B4D" />
-            <stop offset="44%" stop-color="#485E6C" />
+            <stop offset="0%" stop-color="#1E3141" />
+            <stop offset="44%" stop-color="#445A69" />
             <stop offset="76%" stop-color="#C8A77E" />
             <stop offset="100%" stop-color="#F8F5F0" />
           </linearGradient>
         </defs>
 
-        <!-- Serene warm twilight-to-gold sky -->
         <rect x="0" y="0" width="1080" height="2250" fill="url(#s9-sky)" />
 
-        <!-- Distant quiet hills -->
-        <path d="M-80 1165 Q280 1090 540 1135 Q840 1090 1160 1165 L1160 2250 L-80 2250 Z" fill="#5D6B68" opacity="0.72" />
+        <!-- Subtle peaceful evening stars -->
+        <g fill="#FFFDF9" opacity="0.52">
+          <circle cx="170" cy="490" r="2.2" />
+          <circle cx="320" cy="410" r="1.8" />
+          <circle cx="760" cy="445" r="2.4" />
+          <circle cx="910" cy="540" r="1.9" />
+          <circle cx="240" cy="610" r="1.6" />
+          <circle cx="850" cy="665" r="1.8" />
+        </g>
+
+        <path d="M-80 1165 Q280 1090 540 1135 Q840 1090 1160 1165 L1160 2250 L-80 2250 Z" fill="#5B6966" opacity="0.72" />
+        ${Art.cypressRow({
+          points: [
+            [72, 1142, 0.72],
+            [252, 1126, 0.58],
+            [830, 1126, 0.58],
+            [1012, 1142, 0.72],
+          ],
+          color: "#435352",
+          opacity: 0.65,
+        })}
         <path d="M-80 1235 Q300 1205 540 1220 Q800 1205 1160 1235 L1160 2250 L-80 2250 Z" fill="#685F54" />
 
-        <!-- Flanking olive trees bathed in warm doorway radiance -->
-        ${Art.oliveTree({ x: 145, y: 1255, scale: 0.88, flip: 1, shade: "warm", id: "s9-tree-l" })}
-        ${Art.oliveTree({ x: 935, y: 1255, scale: 0.86, flip: -1, shade: "warm", id: "s9-tree-r" })}
+        ${Art.oliveTree({ x: 142, y: 1255, scale: 0.88, flip: 1, shade: "warm", id: "s9-tree-l" })}
+        ${Art.oliveTree({ x: 938, y: 1255, scale: 0.86, flip: -1, shade: "warm", id: "s9-tree-r" })}
 
-        <!-- THE FATHER'S ILLUMINATED HOUSE centered, open doorway overflowing with golden light! -->
         ${Art.fathersHouse({
           x: 520,
           y: 1235,
@@ -130,17 +145,14 @@
           nightWarmth: true,
         })}
 
-        <!-- Warm welcoming halo pouring out from the open home doorway -->
-        <circle id="s9-door-bloom" cx="540" cy="1125" r="270" fill="url(#s9-warm-glow)" opacity="0.78" />
+        <circle id="s9-door-bloom" cx="540" cy="1125" r="275" fill="url(#s9-warm-glow)" opacity="0.8" />
 
-        <!-- FATHER & SON WALKING HOME TOGETHER ARM-IN-ARM INTO THE LIGHT -->
         ${Art.enteringHomeTogether("s9")}
       `;
 
       const canvas = document.getElementById("s9-atmo");
       const tl = gsap.timeline({ paused: true });
 
-      // Gentle serene pull-back framing the illuminated house & final teaching
       tl.fromTo(
         "#s9-camera",
         { scale: 1.09, y: -12 },
@@ -148,15 +160,13 @@
         0,
       );
 
-      // Father & Son step gently inward through the warm glowing doorway (preserve x: 540!)
       tl.fromTo(
         "#s9-couple-entering",
         { x: 540, y: 1295, scale: 1.04, opacity: 1 },
-        { x: 540, y: 1232, scale: 0.82, opacity: 0.76, duration: 2.9, ease: "power1.inOut" },
+        { x: 540, y: 1232, scale: 0.82, opacity: 0.78, duration: 2.9, ease: "power1.inOut" },
         0,
       );
 
-      // Final teaching beats choreographed with graceful timing & legible hold!
       tl.fromTo(
         "#s9-main-msg",
         { opacity: 0, filter: "blur(8px)", y: 14 },
@@ -184,7 +194,6 @@
 
       const clock = { t: 0 };
       function renderFrame(t) {
-        // Gentle walking bob as Father & Son enter the illuminated doorway together
         const sWalk = document.getElementById("s9-son-walk");
         const fWalk = document.getElementById("s9-father-walk");
         const bob = Math.abs(Math.sin(t * 4.2)) * 4;
@@ -192,12 +201,12 @@
         if (fWalk) fWalk.setAttribute("transform", `translate(34, ${(-bob * 0.9).toFixed(2)})`);
 
         const bloom = document.getElementById("s9-door-bloom");
-        if (bloom) bloom.setAttribute("r", (265 + t * 24).toFixed(1));
+        if (bloom) bloom.setAttribute("r", (270 + t * 24).toFixed(1));
 
         Atmo.draw(canvas, t, {
           seed: 909,
-          rays: { originX: 540, originY: 850, color: "#D8B36A", intensity: 0.92 },
-          dust: { count: 60, color: "#FFFDF9", intensity: 0.9, speed: 0.6, size: 1.25, riseBias: 1.3 },
+          rays: { originX: 540, originY: 850, color: "#D8B36A", intensity: 0.94 },
+          dust: { count: 64, color: "#FFFDF9", intensity: 0.92, speed: 0.6, size: 1.25, riseBias: 1.3 },
         });
       }
 

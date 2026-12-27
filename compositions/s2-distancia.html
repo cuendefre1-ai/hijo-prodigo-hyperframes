@@ -19,7 +19,7 @@
     #s2-cool-wash {
       position: absolute;
       inset: 0;
-      background: #253B4D;
+      background: #1C2E3D;
       opacity: 0;
       z-index: 27;
       pointer-events: none;
@@ -27,12 +27,10 @@
   </style>
 
   <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
-    <!-- BEAT 2A (0.0 - 2.9s local): Winding road receding away from the shrinking Father's House -->
     <div id="s2-beat-road" data-layout-ignore="true">
       <svg id="s2-road-svg" viewBox="0 225 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
     </div>
 
-    <!-- BEAT 2B & 2C (2.7 - 7.0s local): Rapid mask reveal into glowing lantern celebration & bokeh lights -->
     <div id="s2-beat-feast" data-layout-ignore="true">
       <svg id="s2-feast-svg" viewBox="0 225 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
     </div>
@@ -56,98 +54,118 @@
       const Art = window.ProdigalArt;
       const Atmo = window.ProdigalAtmosphere;
 
-      // ---- BEAT 2A: LONG ROAD AWAY FROM SHRINKING HOME ----
+      // ---- BEAT 2A: ROAD LEAVING SHRINKING HOME ----
       document.getElementById("s2-road-svg").innerHTML = `
         ${Art.sharedDefs("s2a")}
         <defs>
           <linearGradient id="s2a-sky" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#355066" />
+            <stop offset="0%" stop-color="#314C62" />
             <stop offset="42%" stop-color="#B97863" />
-            <stop offset="76%" stop-color="#D8B36A" />
+            <stop offset="76%" stop-color="#DDB871" />
             <stop offset="100%" stop-color="#F8F5F0" />
           </linearGradient>
         </defs>
         <rect x="0" y="0" width="1080" height="2250" fill="url(#s2a-sky)" />
-        <circle cx="880" cy="850" r="190" fill="url(#s2a-warm-glow)" opacity="0.65" />
+        <circle cx="880" cy="850" r="195" fill="url(#s2a-warm-glow)" opacity="0.68" />
+        ${Art.cloudBank({ x: 320, y: 690, scale: 1.05, fill: "#D4A48A", rim: "#F0D496", opacity: 0.4 })}
 
-        <!-- Distant hill carrying the SHRINKING FATHER'S HOUSE -->
         <g id="s2-far-hill">
           <path d="M-80 1040 Q180 945 420 1010 Q740 970 1160 1055 L1160 2250 L-80 2250 Z" fill="#8C837A" />
+          ${Art.cypressRow({
+            points: [
+              [120, 995, 0.56],
+              [310, 988, 0.62],
+              [560, 1004, 0.52],
+            ],
+            color: "#696763",
+            opacity: 0.62,
+          })}
           <g id="s2-tiny-house" transform="translate(210, 976) scale(0.32)">
-            ${Art.fathersHouse({ x: 0, y: 0, scale: 1, prefix: "s2a", doorOpen: true, doorId: "s2-tiny-door", glowOpacity: 0.95 })}
+            ${Art.fathersHouse({ x: 0, y: 0, scale: 1, prefix: "s2a", doorOpen: true, doorId: "s2-tiny-door", glowOpacity: 0.96 })}
           </g>
         </g>
 
-        <!-- Midground rolling terraced road -->
         <g id="s2-mid-hill">
           <path d="M-80 1110 Q320 1045 640 1120 Q880 1155 1160 1105 L1160 2250 L-80 2250 Z" fill="#9E8B74" />
-          <!-- Sweeping S-curve dusty road pulling away from the distant home -->
-          <path d="M210 995 C320 1045 270 1115 440 1185 C630 1265 780 1350 1060 2200 L520 2200 C430 1440 380 1255 280 1180 C180 1105 245 1045 190 995 Z" fill="#E3D2B7" opacity="0.72" />
+          <path d="M210 995 C320 1045 270 1115 440 1185 C630 1265 780 1350 1060 2200 L520 2200 C430 1440 380 1255 280 1180 C180 1105 245 1045 190 995 Z" fill="#E4D3B8" opacity="0.72" />
+          ${Art.grassTufts({
+            tufts: [
+              [140, 1210, 1.0],
+              [220, 1265, 1.2],
+              [790, 1215, 0.9],
+              [920, 1280, 1.1],
+            ],
+            color: "#736957",
+            opacity: 0.55,
+          })}
         </g>
 
-        <!-- Distant glowing city towers on far right horizon (temptation!) -->
-        <g transform="translate(835, 995)" opacity="0.68" fill="#5D4B4B">
+        <!-- Distant glowing city towers on far right horizon -->
+        <g transform="translate(835, 995)" opacity="0.72" fill="#5B4848">
           <rect x="0" y="-64" width="38" height="72" rx="3" />
           <path d="M44 -48 C44 -76 86 -76 86 -48 L86 8 L44 8 Z" />
           <rect x="94" y="-82" width="34" height="90" rx="3" />
           <rect x="134" y="-52" width="44" height="60" rx="3" />
-          <circle cx="65" cy="-30" r="75" fill="url(#s2a-warm-glow)" opacity="0.55" />
+          <circle cx="65" cy="-30" r="78" fill="url(#s2a-warm-glow)" opacity="0.58" />
         </g>
 
-        <!-- Young Son striding briskly down the road -->
         <g id="s2-son-pos" transform="translate(470, 1295) scale(0.95)">
           ${Art.sonRig({ id: "s2-son", prefix: "s2a", worn: false, hasBag: true, bagFull: true, mood: "eager", facing: 1, rimColor: "#FFFDF9" })}
         </g>
 
-        <!-- Foreground parallax branch -->
         <g filter="url(#s2a-fg-blur)">
-          ${Art.foregroundBranch({ id: "s2-branch-l", side: "left", y: 215, color: "#253B4D", opacity: 0.6 })}
+          ${Art.foregroundBranch({ id: "s2-branch-l", side: "left", y: 215, color: "#253B4D", opacity: 0.58 })}
         </g>
       `;
 
-      // ---- BEAT 2B & 2C: LANTERN-LIT CELEBRATION, FRIENDS & BOKEH LIGHTS ----
+      // ---- BEAT 2B & 2C: LANTERN-LIT COURTYARD CELEBRATION V2 ----
       document.getElementById("s2-feast-svg").innerHTML = `
         ${Art.sharedDefs("s2b")}
         <defs>
           <linearGradient id="s2b-bg" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#253B4D" />
+            <stop offset="0%" stop-color="#223647" />
             <stop offset="48%" stop-color="#6F4C43" />
             <stop offset="85%" stop-color="#B97863" />
-            <stop offset="100%" stop-color="#3E2E2B" />
+            <stop offset="100%" stop-color="#3C2C29" />
           </linearGradient>
         </defs>
         <rect x="0" y="0" width="1080" height="2250" fill="url(#s2b-bg)" />
 
-        <!-- Warm terracotta arches of a festive courtyard -->
+        <!-- Courtyard stone colonnade arches -->
         <g id="s2-arches" opacity="0.72">
-          <path d="M0 1920 L0 640 C0 520 120 460 220 460 C320 460 400 520 400 640 L400 1920 L480 1920 L480 640 C480 500 560 440 680 440 C800 440 880 500 880 640 L880 1920 L1080 1920 L1080 340 L0 340 Z" fill="#2A2628" opacity="0.48" />
+          <path d="M0 2250 L0 640 C0 520 120 460 220 460 C320 460 400 520 400 640 L400 2250 L480 2250 L480 640 C480 500 560 440 680 440 C800 440 880 500 880 640 L880 2250 L1080 2250 L1080 340 L0 340 Z" fill="#2A2628" opacity="0.48" />
         </g>
 
-        <!-- Festive Bokeh Golden Orbs floating across celebration -->
+        <!-- Draped woven terracotta & gold festival cloth banners -->
+        <g opacity="0.52">
+          <path d="M0 530 Q270 675 540 610 Q810 675 1080 520 L1080 555 Q810 705 540 640 Q270 705 0 560 Z" fill="#B97863" />
+        </g>
+
+        <!-- Warm Bokeh Orbs -->
         <g id="s2-bokeh">
-          <circle cx="220" cy="760" r="68" fill="url(#s2b-warm-glow)" opacity="0.58" />
-          <circle cx="840" cy="710" r="88" fill="url(#s2b-warm-glow)" opacity="0.62" />
-          <circle cx="540" cy="840" r="160" fill="url(#s2b-warm-glow)" opacity="0.48" />
-          <circle cx="330" cy="980" r="54" fill="url(#s2b-warm-glow)" opacity="0.52" />
-          <circle cx="760" cy="950" r="62" fill="url(#s2b-warm-glow)" opacity="0.55" />
+          <circle cx="220" cy="760" r="72" fill="url(#s2b-warm-glow)" opacity="0.60" />
+          <circle cx="840" cy="710" r="92" fill="url(#s2b-warm-glow)" opacity="0.64" />
+          <circle cx="540" cy="840" r="165" fill="url(#s2b-warm-glow)" opacity="0.50" />
+          <circle cx="330" cy="980" r="56" fill="url(#s2b-warm-glow)" opacity="0.54" />
+          <circle cx="760" cy="950" r="64" fill="url(#s2b-warm-glow)" opacity="0.56" />
         </g>
 
-        <!-- Hanging Swaying Warm Courtyard Lanterns -->
+        <!-- Swaying Pierced Gold Lanterns -->
         <g id="s2-lanterns">
           <path d="M0 540 Q320 650 540 615 Q790 660 1080 525" fill="none" stroke="#3B2D28" stroke-width="4" />
           ${[
             { id: "lan1", x: 190, y: 604, s: 0.92 },
-            { id: "lan2", x: 410, y: 632, s: 1.05 },
-            { id: "lan3", x: 650, y: 634, s: 1.0 },
+            { id: "lan2", x: 410, y: 632, s: 1.06 },
+            { id: "lan3", x: 650, y: 634, s: 1.02 },
             { id: "lan4", x: 890, y: 586, s: 0.9 },
           ]
             .map(
               (l) => `
             <g id="${l.id}" transform="translate(${l.x}, ${l.y}) scale(${l.s})">
               <line x1="0" y1="0" x2="0" y2="56" stroke="#3B2D28" stroke-width="3" />
-              <circle cx="0" cy="88" r="105" fill="url(#s2b-warm-glow)" opacity="0.72" />
+              <circle cx="0" cy="88" r="108" fill="url(#s2b-warm-glow)" opacity="0.74" />
               <path d="M-22 62 C-28 84 -24 108 -14 120 L14 120 C24 108 28 84 22 62 Z" fill="#D8B36A" />
-              <path d="M-12 68 C-14 86 -12 104 -6 114 L6 114 C12 104 14 86 12 68 Z" fill="#FFFDF9" opacity="0.88" />
+              <path d="M-12 68 C-14 86 -12 104 -6 114 L6 114 C12 104 14 86 12 68 Z" fill="#FFFDF9" opacity="0.9" />
               <rect x="-18" y="54" width="36" height="9" rx="3" fill="#46352E" />
               <rect x="-14" y="120" width="28" height="8" rx="3" fill="#46352E" />
             </g>
@@ -156,46 +174,42 @@
             .join("")}
         </g>
 
-        <!-- Ground courtyard floor -->
         <rect x="0" y="1240" width="1080" height="1020" fill="#2A2424" />
-        <ellipse cx="540" cy="1265" rx="420" ry="60" fill="#D8B36A" opacity="0.18" />
+        <ellipse cx="540" cy="1265" rx="430" ry="62" fill="#D8B36A" opacity="0.20" />
 
-        <!-- Celebratory Silhouetted Friends Raising Goblets Around the Son -->
-        <g id="s2-crowd-left" transform="translate(260, 1280)" fill="#272426">
+        <!-- Celebratory Silhouetted Crowd Raising Goblets -->
+        <g id="s2-crowd-left" transform="translate(260, 1280)" fill="#262325">
           <ellipse cx="0" cy="-215" rx="24" ry="28" />
           <path d="M-36 -180 C-14 -195 18 -195 36 -175 L46 0 L-46 0 Z" />
-          <!-- Raised toast arm & goblet -->
           <path d="M22 -166 L88 -232 L98 -220 L36 -148 Z" />
-          <path d="M84 -248 L106 -248 L100 -226 L90 -226 Z" fill="#D8B36A" />
+          <path d="M84 -248 L106 -248 L100 -226 L90 -226 Z" fill="#EED191" />
         </g>
 
-        <g id="s2-crowd-right" transform="translate(815, 1284)" fill="#272426">
+        <g id="s2-crowd-right" transform="translate(815, 1284)" fill="#262325">
           <ellipse cx="0" cy="-210" rx="23" ry="27" />
           <path d="M-34 -176 C-12 -192 18 -192 34 -172 L44 0 L-44 0 Z" />
-          <!-- Raised cheering arm -->
           <path d="M-24 -162 L-84 -234 L-96 -222 L-38 -144 Z" />
-          <path d="M-104 -250 L-82 -250 L-88 -228 L-98 -228 Z" fill="#D8B36A" />
+          <path d="M-104 -250 L-82 -250 L-88 -228 L-98 -228 Z" fill="#EED191" />
         </g>
 
-        <g id="s2-crowd-mid-l" transform="translate(390, 1255) scale(0.84)" fill="#3B3130" opacity="0.82">
+        <g id="s2-crowd-mid-l" transform="translate(390, 1255) scale(0.84)" fill="#3A302F" opacity="0.82">
           <ellipse cx="0" cy="-212" rx="23" ry="27" />
           <path d="M-34 -176 C-12 -192 18 -192 34 -172 L42 0 L-42 0 Z" />
         </g>
-        <g id="s2-crowd-mid-r" transform="translate(695, 1255) scale(0.84)" fill="#3B3130" opacity="0.82">
+        <g id="s2-crowd-mid-r" transform="translate(695, 1255) scale(0.84)" fill="#3A302F" opacity="0.82">
           <ellipse cx="0" cy="-212" rx="23" ry="27" />
           <path d="M-34 -176 C-12 -192 18 -192 34 -172 L42 0 L-42 0 Z" />
         </g>
 
-        <!-- THE YOUNG SON at center raising his arm joyfully surrounded by friends & coins/sparks -->
+        <!-- JOYFUL CELEBRATING SON raising golden goblet -->
         <g id="s2-son-feast" transform="translate(540, 1288) scale(1.06)">
-          ${Art.sonRig({ id: "s2b-son", prefix: "s2b", worn: false, hasBag: true, bagFull: true, mood: "eager", facing: 1, rimColor: "#FFFDF9" })}
+          ${Art.sonRig({ id: "s2b-son", prefix: "s2b", worn: false, hasBag: true, bagFull: true, mood: "celebrating", facing: 1, rimColor: "#FFFDF9" })}
         </g>
       `;
 
       const canvas = document.getElementById("s2-atmo");
       const tl = gsap.timeline({ paused: true });
 
-      // Beat 2A camera push & shrinking house parallax (0.0 -> 2.9s)
       tl.fromTo(
         "#s2-beat-road",
         { scale: 1.05, filter: "blur(6px)" },
@@ -205,7 +219,6 @@
       tl.fromTo("#s2-far-hill", { scale: 1.0, x: 0 }, { scale: 0.88, x: -34, duration: 2.9, ease: "power1.inOut" }, 0);
       tl.fromTo("#s2-branch-l", { x: 0 }, { x: -75, duration: 2.9, ease: "none" }, 0);
 
-      // Story Title
       tl.fromTo(
         "#s2-title",
         { opacity: 0, filter: "blur(8px)", y: 12 },
@@ -214,23 +227,17 @@
       );
       tl.to("#s2-title", { opacity: 0, filter: "blur(6px)", duration: 0.28, ease: "power2.in" }, 4.2);
 
-      // Beat 2B Mask Wipe Reveal into Festive Courtyard (2.65s -> 3.25s!)
       tl.fromTo(
         "#s2-beat-feast",
         { clipPath: "circle(0% at 72% 52%)", scale: 1.12 },
-        { clipPath: "circle(120% at 72% 52%)", scale: 1.0, duration: 0.62, ease: "power3.inOut" },
+        { clipPath: "circle(122% at 72% 52%)", scale: 1.0, duration: 0.62, ease: "power3.inOut" },
         2.65,
       );
-
-      // Beat 2C Fast energetic punch-in & bokeh swirl (5.0s -> 6.9s)
       tl.to("#s2-beat-feast", { scale: 1.16, y: -38, duration: 1.9, ease: "power2.inOut" }, 4.95);
-
-      // Pre-drop cooling shadow foreshadowing the sudden loss at 12.0s!
-      tl.fromTo("#s2-cool-wash", { opacity: 0 }, { opacity: 0.52, duration: 0.55, ease: "power3.in" }, 6.45);
+      tl.fromTo("#s2-cool-wash", { opacity: 0 }, { opacity: 0.56, duration: 0.55, ease: "power3.in" }, 6.45);
 
       const clock = { t: 0 };
       function renderFrame(t) {
-        // Road walker (0 - 3.0s)
         const sonX = 390 + t * 92;
         const sonY = 1265 + t * 24;
         const sonPos = document.getElementById("s2-son-pos");
@@ -246,14 +253,13 @@
           headTilt: -5,
         });
 
-        // Feast animation: swaying lanterns, lively raised arms on Son & friends
         ["lan1", "lan2", "lan3", "lan4"].forEach((id, i) => {
           const el = document.getElementById(id);
           if (!el) return;
           const base = [
             [190, 604, 0.92],
-            [410, 632, 1.05],
-            [650, 634, 1.0],
+            [410, 632, 1.06],
+            [650, 634, 1.02],
             [890, 586, 0.9],
           ][i];
           const swing = Math.sin(t * 2.4 + i * 1.1) * 6.5;
@@ -262,7 +268,7 @@
 
         const feastArm = document.getElementById("s2b-son-front-arm");
         if (feastArm) {
-          feastArm.setAttribute("transform", `translate(-14, -212) rotate(${(-112 + Math.sin(t * 4.2) * 14).toFixed(1)})`);
+          feastArm.setAttribute("transform", `translate(-14, -214) rotate(${(-112 + Math.sin(t * 4.2) * 14).toFixed(1)})`);
         }
         const cl = document.getElementById("s2-crowd-left");
         const cr = document.getElementById("s2-crowd-right");
@@ -276,10 +282,10 @@
             originX: inFeast ? 540 : 860,
             originY: inFeast ? 380 : 595,
             color: "#D8B36A",
-            intensity: inFeast ? 0.82 : 0.72,
+            intensity: inFeast ? 0.85 : 0.72,
           },
           dust: {
-            count: inFeast ? 62 : 34,
+            count: inFeast ? 66 : 36,
             color: "#D8B36A",
             intensity: inFeast ? 0.95 : 0.65,
             speed: inFeast ? 1.45 : 0.9,
