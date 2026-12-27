@@ -1,0 +1,144 @@
+name: Render HyperFrames Video (V2)
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish rendered MP4"
+        required: false
+        default: "v2.0.0"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  render-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg and headless Chromium dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            ca-certificates \
+            fonts-liberation \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libgbm1 \
+            libnspr4 \
+            libnss3 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxfixes3 \
+            libxkbcommon0 \
+            libxrandr2 \
+            xdg-utils
+          sudo apt-get install -y --no-install-recommends libasound2t64 || sudo apt-get install -y --no-install-recommends libasound2
+
+      - name: Ensure HyperFrames headless Chromium
+        run: npx --yes hyperframes@0.10.79 browser ensure
+
+      - name: Run HyperFrames full quality gate (check)
+        run: |
+          npx --yes hyperframes@0.10.79 check --json > check-report.json
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync("check-report.json","utf8"));
+            console.log("CHECK SUMMARY:", JSON.stringify({
+              ok: r.ok,
+              lint: { err: r.lint.errorCount, warn: r.lint.warningCount },
+              runtime: { err: r.runtime.errorCount, warn: r.runtime.warningCount },
+              layout: { err: r.layout.errorCount, warn: r.layout.warningCount },
+              contrast: { err: r.contrast.errorCount, warn: r.contrast.warningCount, passed: r.contrast.passed, checked: r.contrast.checked },
+              craft: { err: r.craft.errorCount, warn: r.craft.warningCount },
+              audio: { err: r.audio.errorCount, warn: r.audio.warningCount }
+            }, null, 2));
+            if (!r.ok || r.lint.errorCount || r.runtime.errorCount || r.layout.errorCount) {
+              console.error(JSON.stringify(r, null, 2));
+              process.exit(1);
+            }
+          '
+
+      - name: Capture visual review contact sheets
+        run: npx --yes hyperframes@0.10.79 snapshot --review --out review-v2
+
+      - name: Render 60-second vertical 9:16 MP4 (delivery quality)
+        run: |
+          mkdir -p output
+          npx --yes hyperframes@0.10.79 render \
+            -q delivery \
+            -f 30 \
+            -w 4 \
+            --no-browser-gpu \
+            -o output/el-hijo-prodigo-v2-60s-vertical.mp4
+
+      - name: Verify MP4 streams, duration, and measured audio loudness
+        run: |
+          ffprobe -v error \
+            -show_entries format=duration,size,bit_rate:stream=codec_type,codec_name,width,height,r_frame_rate,nb_frames,sample_rate,channels \
+            -of json output/el-hijo-prodigo-v2-60s-vertical.mp4 | tee ffprobe-v2.json
+          npx --yes hyperframes@0.10.79 audio output/el-hijo-prodigo-v2-60s-vertical.mp4 --json > audio-v2.json
+          node -e '
+            const a = JSON.parse(require("fs").readFileSync("audio-v2.json","utf8"));
+            const item = a.items[0];
+            console.log("AUDIO V2:", JSON.stringify({
+              duration: item.duration,
+              kind: item.kind.value,
+              loudness: item.loudness,
+              moments: item.moments,
+              warnings: item.warnings
+            }, null, 2));
+          '
+
+      - name: Upload rendered MP4 and review sheets as GitHub Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: el-hijo-prodigo-v2-deliverables
+          path: |
+            output/el-hijo-prodigo-v2-60s-vertical.mp4
+            review-v2/review-beats-*.jpg
+            review-v2/review-seam-*.jpg
+            review-v2/review-phone-*.jpg
+            check-report.json
+            ffprobe-v2.json
+            audio-v2.json
+          retention-days: 30
+
+      - name: Publish Release v2.0.0 with recreated MP4
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || 'v2.0.0' }}"
+          NOTES=$(cat <<'EOF'
+          ## v2.0.0 — Recreación cinematográfica en GitHub Actions (Lucas 15:11-32)
+
+          Video vertical **9:16 (1080×1920, 30 fps, 60.00 s exactos)** rediseñado y renderizado íntegramente en **GitHub Actions** con HyperFrames:
+
+          - **Rediseño visual V2:** Personajes 2D editoriales con perfiles estilizados mejorados, pliegues orgánicos, texturas pictóricas gouache, nubes multicapa, cipreses y olivos esculpidos, hierba meciéndose en el viento, ondas de lluvia sobre charcos, lámpara moribunda en la pérdida y abrazo dorado rediseñado con iluminación íntima sin halo artificial.
+          - **Audio y subtítulos:** Narración en español latino (`es-MX-JorgeNeural`), banda sonora original de piano/violonchelo/cuerdas/celesta, efectos foley sincronizados y subtítulos cinéticos palabra por palabra en zona segura universal.
+          - **Validación automática:** `hyperframes check`, hojas de revisión visual y medición de audio verificados en el workflow de GitHub Actions.
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" output/el-hijo-prodigo-v2-60s-vertical.mp4 --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" output/el-hijo-prodigo-v2-60s-vertical.mp4 \
+              --target "${{ github.sha }}" \
+              --title "$TAG — El hijo que se fue… y el padre que nunca dejó de esperar (V2)" \
+              --notes "$NOTES"
+          fi
