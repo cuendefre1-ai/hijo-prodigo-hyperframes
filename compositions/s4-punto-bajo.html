@@ -1,0 +1,168 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #253B4D;
+    }
+    #s4-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 1020px;
+    }
+    #s4-title,
+    #s4-question {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="s4-camera" data-layout-ignore="true">
+      <svg id="s4-world" viewBox="0 225 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
+    </div>
+
+    <canvas id="s4-atmo" class="atmo-canvas" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <div class="scrim-top" data-layout-ignore="true"></div>
+    <div class="scrim-bottom" data-layout-ignore="true"></div>
+    <div class="cinema-vignette" data-layout-ignore="true"></div>
+
+    <div class="story-title-band">
+      <div id="s4-title" class="story-title" style="opacity: 0;">
+        Terminó deseando comer lo que otros despreciaban.
+      </div>
+      <div id="s4-question" style="opacity: 0; padding-top: 26px;">
+        <span class="story-question">¿Volvería a ser recibido?</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const Art = window.ProdigalArt;
+      const Atmo = window.ProdigalAtmosphere;
+
+      document.getElementById("s4-world").innerHTML = `
+        ${Art.sharedDefs("s4")}
+        <defs>
+          <linearGradient id="s4-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#223545" />
+            <stop offset="48%" stop-color="#4A606D" />
+            <stop offset="82%" stop-color="#6E7C82" />
+            <stop offset="100%" stop-color="#494B4B" />
+          </linearGradient>
+          <linearGradient id="s4-field" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#5E635E" />
+            <stop offset="32%" stop-color="#4E4A45" />
+            <stop offset="100%" stop-color="#2B2A2B" />
+          </linearGradient>
+        </defs>
+
+        <!-- Overcast cold slate sky -->
+        <rect x="0" y="0" width="1080" height="2250" fill="url(#s4-sky)" />
+
+        <!-- Drifting heavy overcast clouds -->
+        <g id="s4-clouds" opacity="0.45">
+          <ellipse cx="260" cy="610" rx="340" ry="72" fill="#253B4D" />
+          <ellipse cx="780" cy="680" rx="380" ry="82" fill="#324858" />
+        </g>
+
+        <!-- Cold bleak distant hills & bare silhouette tree -->
+        <path d="M-80 1010 Q280 945 580 995 Q850 960 1160 1020 L1160 2250 L-80 2250 Z" fill="#465761" />
+        ${Art.oliveTree({ x: 895, y: 1030, scale: 0.65, flip: -1, shade: "cold", id: "s4-tree-far" })}
+
+        <!-- Muddy humble farmyard ground -->
+        <path d="M-80 1055 Q340 1030 740 1060 Q950 1072 1160 1050 L1160 2250 L-80 2250 Z" fill="url(#s4-field)" />
+
+        <!-- Subtle cold misty puddle reflection -->
+        <ellipse cx="545" cy="1365" rx="260" ry="26" fill="#607D8B" opacity="0.22" />
+
+        <!-- THE WEARY SON slumped behind the rustic wooden pen fence -->
+        <g id="s4-son-pos" transform="translate(535, 1218) scale(1.06)">
+          ${Art.sonRig({ id: "s4-son", prefix: "s4", worn: true, hasBag: false, mood: "weary", facing: 1, rimColor: "#9AB1BE" })}
+        </g>
+
+        <!-- Wooden fence, trough & gentle stylized pig silhouettes -->
+        ${Art.farmyardPigsAndTrough()}
+      `;
+
+      const canvas = document.getElementById("s4-atmo");
+      const tl = gsap.timeline({ paused: true });
+
+      // Slow intimate camera push-in onto the weary Son (emotional weight!)
+      tl.fromTo(
+        "#s4-camera",
+        { scale: 1.0, y: 0 },
+        { scale: 1.13, y: 36, duration: 8.0, ease: "power1.inOut" },
+        0,
+      );
+      tl.fromTo("#s4-clouds", { x: 0 }, { x: 64, duration: 8.0, ease: "none" }, 0);
+
+      // Title -> Open Retention Question ("¿Volvería a ser recibido?") with clean tl.to exits!
+      tl.fromTo(
+        "#s4-title",
+        { opacity: 0, filter: "blur(8px)", y: 12 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.36, ease: "power3.out" },
+        0.35,
+      );
+      tl.to("#s4-title", { opacity: 0, filter: "blur(8px)", y: -10, duration: 0.32, ease: "power2.in" }, 4.65);
+      tl.fromTo(
+        "#s4-question",
+        { opacity: 0, filter: "blur(8px)", scale: 0.96 },
+        { opacity: 1, filter: "blur(0px)", scale: 1.0, duration: 0.45, ease: "power3.out" },
+        5.05,
+      );
+      tl.to("#s4-question", { opacity: 0, duration: 0.3, ease: "power2.in" }, 7.62);
+
+      const clock = { t: 0 };
+      function renderFrame(t) {
+        // Son slowly slumps his head & raises weary arms onto the fence rail / face
+        const slump = Math.min(1, t / 5.2);
+        const ease = slump * slump * (3 - 2 * slump);
+
+        const body = document.getElementById("s4-son-body");
+        const head = document.getElementById("s4-son-head");
+        const fa = document.getElementById("s4-son-front-arm");
+        const ba = document.getElementById("s4-son-back-arm");
+        const cloak = document.getElementById("s4-son-cloak-back");
+
+        const breathe = Math.sin(t * 1.45) * 2.5;
+        if (body) body.setAttribute("transform", `translate(0, ${(ease * 12 + breathe).toFixed(2)}) rotate(${(8 + ease * 7).toFixed(2)} 0 -150)`);
+        if (head) head.setAttribute("transform", `translate(2, -234) rotate(${(16 + ease * 18).toFixed(2)})`);
+        if (fa) fa.setAttribute("transform", `translate(-14, -212) rotate(${(-32 - ease * 36).toFixed(2)})`);
+        if (ba) ba.setAttribute("transform", `translate(12, -214) rotate(${(-24 - ease * 28).toFixed(2)})`);
+        if (cloak) cloak.setAttribute("transform", `translate(-8, -214) rotate(${(6 + Math.sin(t * 2.1) * 4).toFixed(2)})`);
+
+        // Gentle subtle foraging motion on stylized pig silhouettes
+        const p1 = document.getElementById("s4-pig-1");
+        const p2 = document.getElementById("s4-pig-2");
+        if (p1) p1.setAttribute("transform", `translate(335, 1300) rotate(${(Math.sin(t * 1.8) * 2.5).toFixed(2)})`);
+        if (p2) p2.setAttribute("transform", `translate(765, 1312) scale(-0.92, 0.92) rotate(${(Math.cos(t * 1.5) * 2.2).toFixed(2)})`);
+
+        // Soft misty rain tapering gently right before the warm memory opens
+        const rainFade = t > 6.8 ? Math.max(0.15, 0.72 * (1 - (t - 6.8) / 1.4)) : 0.72;
+        Atmo.draw(canvas, t, {
+          seed: 404,
+          rain: { intensity: rainFade, color: "#C6D5DE", slant: -0.16 },
+          wind: { color: "#8BA2AF", intensity: 0.72, dir: 1 },
+          leaves: { count: 7, color: "#77716B", altColor: "#5C6D77", dir: 1, speed: 0.85, alpha: 0.55 },
+          shadowDrift: { alpha: 0.16, speed: 45 },
+        });
+      }
+
+      tl.fromTo(clock, { t: 0 }, { t: 8.0, duration: 8.0, ease: "none", onUpdate: () => renderFrame(clock.t) }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s4"] = tl;
+      renderFrame(0);
+    })();
+  </script>
+</template>

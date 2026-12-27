@@ -1,0 +1,141 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    /* Clean floating cinematic captions directly BELOW the hero characters' feet!
+       Strictly inside 9:16 TikTok/Reels/Shorts universal safe area (x: 164..774 <= 780, y <= 1248)! */
+    #cap-stage {
+      position: absolute;
+      top: 1122px;
+      left: 164px;
+      width: 610px;
+      height: 126px;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      overflow: visible;
+    }
+    .cap-scrim {
+      display: inline-block;
+      max-width: 604px;
+      padding: 6px 10px;
+      font-family: "Outfit", "Montserrat", sans-serif;
+      font-size: 44px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: #FFFDF9;
+      text-shadow:
+        0 4px 22px rgba(15, 18, 22, 0.96),
+        0 2px 6px rgba(15, 18, 22, 0.98),
+        0 0 2px rgba(15, 18, 22, 0.98);
+    }
+    .cap-word {
+      display: inline-block;
+      margin: 0 4px;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .cap-hl {
+      color: #EED191;
+      font-weight: 700;
+      text-shadow:
+        0 0 22px rgba(216, 179, 106, 0.58),
+        0 4px 18px rgba(15, 18, 22, 0.98),
+        0 1px 4px rgba(15, 18, 22, 0.98);
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-stage">
+      <div id="cap_0" class="cap-group"><span class="cap-scrim"><span id="w_1_0" class="cap-word">Un</span> <span id="w_1_1" class="cap-word">hijo</span> <span id="w_1_2" class="cap-word">decidió</span> <span id="w_1_3" class="cap-word">abandonar</span> <span id="w_1_4" class="cap-word">su</span></span></div>
+      <div id="cap_1" class="cap-group"><span class="cap-scrim"><span id="w_2_0" class="cap-word">casa</span> <span id="w_2_1" class="cap-word">y</span> <span id="w_2_2" class="cap-word">llevarse</span> <span id="w_2_3" class="cap-word">la</span> <span id="w_2_4" class="cap-word">parte</span> <span id="w_2_5" class="cap-word">de</span></span></div>
+      <div id="cap_2" class="cap-group"><span class="cap-scrim"><span id="w_3_0" class="cap-word">la</span> <span id="w_3_1" class="cap-word">herencia</span> <span id="w_3_2" class="cap-word">que</span> <span id="w_3_3" class="cap-word">le</span> <span id="w_3_4" class="cap-word">correspondía.</span></span></div>
+      <div id="cap_3" class="cap-group"><span class="cap-scrim"><span id="w_4_0" class="cap-word">Lejos</span> <span id="w_4_1" class="cap-word">de</span> <span id="w_4_2" class="cap-word">casa,</span></span></div>
+      <div id="cap_4" class="cap-group"><span class="cap-scrim"><span id="w_5_0" class="cap-word">gastó</span> <span id="w_5_1" class="cap-word">todo</span> <span id="w_5_2" class="cap-word">buscando</span> <span id="w_5_3" class="cap-word">una</span> <span id="w_5_4" class="cap-word">vida</span></span></div>
+      <div id="cap_5" class="cap-group"><span class="cap-scrim"><span id="w_6_0" class="cap-word">llena</span> <span id="w_6_1" class="cap-word">de</span> <span id="w_6_2" class="cap-word">placer,</span></span></div>
+      <div id="cap_6" class="cap-group"><span class="cap-scrim"><span id="w_7_0" class="cap-word">amigos</span> <span id="w_7_1" class="cap-word">y</span> <span id="w_7_2" class="cap-word">libertad.</span></span></div>
+      <div id="cap_7" class="cap-group"><span class="cap-scrim"><span id="w_8_0" class="cap-word">Pero</span> <span id="w_8_1" class="cap-word">el</span> <span id="w_8_2" class="cap-word">dinero</span> <span id="w_8_3" class="cap-word">se</span> <span id="w_8_4" class="cap-word">terminó.</span></span></div>
+      <div id="cap_8" class="cap-group"><span class="cap-scrim"><span id="w_9_0" class="cap-word">La</span> <span id="w_9_1" class="cap-word">gente</span> <span id="w_9_2" class="cap-word">desapareció.</span></span></div>
+      <div id="cap_9" class="cap-group"><span class="cap-scrim"><span id="w_10_0" class="cap-word">Y</span> <span id="w_10_1" class="cap-word">aquel</span> <span id="w_10_2" class="cap-word">joven</span> <span id="w_10_3" class="cap-word">quedó</span> <span id="w_10_4" class="cap-word">completamente</span> <span id="w_10_5" class="cap-word cap-hl">solo.</span></span></div>
+      <div id="cap_10" class="cap-group"><span class="cap-scrim"><span id="w_11_0" class="cap-word">Llegó</span> <span id="w_11_1" class="cap-word">tan</span> <span id="w_11_2" class="cap-word">bajo</span> <span id="w_11_3" class="cap-word">que</span> <span id="w_11_4" class="cap-word">terminó</span> <span id="w_11_5" class="cap-word">cuidando</span></span></div>
+      <div id="cap_11" class="cap-group"><span class="cap-scrim"><span id="w_12_0" class="cap-word">animales</span> <span id="w_12_1" class="cap-word">y</span> <span id="w_12_2" class="cap-word">deseando</span> <span id="w_12_3" class="cap-word">comer</span> <span id="w_12_4" class="cap-word">lo</span></span></div>
+      <div id="cap_12" class="cap-group"><span class="cap-scrim"><span id="w_13_0" class="cap-word">que</span> <span id="w_13_1" class="cap-word">otros</span> <span id="w_13_2" class="cap-word">ni</span> <span id="w_13_3" class="cap-word">siquiera</span> <span id="w_13_4" class="cap-word">querían.</span></span></div>
+      <div id="cap_13" class="cap-group"><span class="cap-scrim"><span id="w_14_0" class="cap-word">Fue</span> <span id="w_14_1" class="cap-word">entonces</span> <span id="w_14_2" class="cap-word">cuando</span> <span id="w_14_3" class="cap-word">recordó</span></span></div>
+      <div id="cap_14" class="cap-group"><span class="cap-scrim"><span id="w_15_0" class="cap-word">la</span> <span id="w_15_1" class="cap-word">casa</span> <span id="w_15_2" class="cap-word">de</span> <span id="w_15_3" class="cap-word">su</span> <span id="w_15_4" class="cap-word">padre.</span></span></div>
+      <div id="cap_15" class="cap-group"><span class="cap-scrim"><span id="w_16_0" class="cap-word">Allí,</span> <span id="w_16_1" class="cap-word">incluso</span> <span id="w_16_2" class="cap-word">los</span> <span id="w_16_3" class="cap-word">trabajadores</span></span></div>
+      <div id="cap_16" class="cap-group"><span class="cap-scrim"><span id="w_17_0" class="cap-word">tenían</span> <span id="w_17_1" class="cap-word">alimento</span> <span id="w_17_2" class="cap-word">y</span> <span id="w_17_3" class="cap-word">un</span> <span id="w_17_4" class="cap-word">lugar</span> <span id="w_17_5" class="cap-word">donde</span></span></div>
+      <div id="cap_17" class="cap-group"><span class="cap-scrim"><span id="w_18_0" class="cap-word">dormir.</span></span></div>
+      <div id="cap_18" class="cap-group"><span class="cap-scrim"><span id="w_19_0" class="cap-word">Decidió</span> <span id="w_19_1" class="cap-word cap-hl">regresar.</span></span></div>
+      <div id="cap_19" class="cap-group"><span class="cap-scrim"><span id="w_20_0" class="cap-word">No</span> <span id="w_20_1" class="cap-word">para</span> <span id="w_20_2" class="cap-word">exigir</span> <span id="w_20_3" class="cap-word">sus</span> <span id="w_20_4" class="cap-word">derechos,</span></span></div>
+      <div id="cap_20" class="cap-group"><span class="cap-scrim"><span id="w_21_0" class="cap-word">sino</span> <span id="w_21_1" class="cap-word">para</span> <span id="w_21_2" class="cap-word">pedir</span> <span id="w_21_3" class="cap-word cap-hl">perdón</span> <span id="w_21_4" class="cap-word">y</span> <span id="w_21_5" class="cap-word">reconocer</span></span></div>
+      <div id="cap_21" class="cap-group"><span class="cap-scrim"><span id="w_22_0" class="cap-word">que</span> <span id="w_22_1" class="cap-word">se</span> <span id="w_22_2" class="cap-word">había</span> <span id="w_22_3" class="cap-word">equivocado.</span></span></div>
+      <div id="cap_22" class="cap-group"><span class="cap-scrim"><span id="w_23_0" class="cap-word">Cuando</span> <span id="w_23_1" class="cap-word">todavía</span> <span id="w_23_2" class="cap-word">estaba</span> <span id="w_23_3" class="cap-word">lejos,</span></span></div>
+      <div id="cap_23" class="cap-group"><span class="cap-scrim"><span id="w_24_0" class="cap-word">su</span> <span id="w_24_1" class="cap-word">padre</span> <span id="w_24_2" class="cap-word">lo</span> <span id="w_24_3" class="cap-word">vio.</span></span></div>
+      <div id="cap_24" class="cap-group"><span class="cap-scrim"><span id="w_25_0" class="cap-word">Y</span> <span id="w_25_1" class="cap-word">en</span> <span id="w_25_2" class="cap-word">lugar</span> <span id="w_25_3" class="cap-word">de</span> <span id="w_25_4" class="cap-word">rechazarlo,</span></span></div>
+      <div id="cap_25" class="cap-group"><span class="cap-scrim"><span id="w_26_0" class="cap-word">corrió</span> <span id="w_26_1" class="cap-word">hacia</span> <span id="w_26_2" class="cap-word">él.</span></span></div>
+      <div id="cap_26" class="cap-group"><span class="cap-scrim"><span id="w_27_0" class="cap-word">El</span> <span id="w_27_1" class="cap-word">hijo</span> <span id="w_27_2" class="cap-word cap-hl">volvió</span> <span id="w_27_3" class="cap-word cap-hl">esperando</span> <span id="w_27_4" class="cap-word">un</span></span></div>
+      <div id="cap_27" class="cap-group"><span class="cap-scrim"><span id="w_28_0" class="cap-word">castigo,</span> <span id="w_28_1" class="cap-word">pero</span> <span id="w_28_2" class="cap-word">encontró</span> <span id="w_28_3" class="cap-word">un</span> <span id="w_28_4" class="cap-word cap-hl">abrazo.</span></span></div>
+      <div id="cap_28" class="cap-group"><span class="cap-scrim"><span id="w_29_0" class="cap-word">Tal</span> <span id="w_29_1" class="cap-word">vez</span> <span id="w_29_2" class="cap-word">te</span> <span id="w_29_3" class="cap-word">has</span> <span id="w_29_4" class="cap-word">alejado,</span></span></div>
+      <div id="cap_29" class="cap-group"><span class="cap-scrim"><span id="w_30_0" class="cap-word">pero</span> <span id="w_30_1" class="cap-word">tu</span> <span id="w_30_2" class="cap-word">historia</span> <span id="w_30_3" class="cap-word">no</span> <span id="w_30_4" class="cap-word">tiene</span> <span id="w_30_5" class="cap-word">que</span></span></div>
+      <div id="cap_30" class="cap-group"><span class="cap-scrim"><span id="w_31_0" class="cap-word">terminar</span> <span id="w_31_1" class="cap-word">lejos</span> <span id="w_31_2" class="cap-word">de</span> <span id="w_31_3" class="cap-word">casa.</span></span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const GROUPS = [{"id":"cap_0","start":0.15,"end":1.527,"words":[{"id":"w_1_0","start":0.135,"end":0.293,"hl":false},{"id":"w_1_1","start":0.305,"end":0.523,"hl":false},{"id":"w_1_2","start":0.535,"end":0.972,"hl":false},{"id":"w_1_3","start":0.984,"end":1.47,"hl":false},{"id":"w_1_4","start":1.482,"end":1.615,"hl":false}]},{"id":"cap_1","start":1.567,"end":3.008,"words":[{"id":"w_2_0","start":1.627,"end":1.992,"hl":false},{"id":"w_2_1","start":2.004,"end":2.064,"hl":false},{"id":"w_2_2","start":2.077,"end":2.526,"hl":false},{"id":"w_2_3","start":2.538,"end":2.635,"hl":false},{"id":"w_2_4","start":2.647,"end":2.962,"hl":false},{"id":"w_2_5","start":2.975,"end":3.096,"hl":false}]},{"id":"cap_2","start":3.048,"end":4.95,"words":[{"id":"w_3_0","start":3.108,"end":3.217,"hl":false},{"id":"w_3_1","start":3.229,"end":3.642,"hl":false},{"id":"w_3_2","start":3.654,"end":3.788,"hl":false},{"id":"w_3_3","start":3.8,"end":3.897,"hl":false},{"id":"w_3_4","start":3.909,"end":4.71,"hl":false}]},{"id":"cap_3","start":5.43,"end":6.677,"words":[{"id":"w_4_0","start":5.49,"end":5.937,"hl":false},{"id":"w_4_1","start":5.951,"end":6.043,"hl":false},{"id":"w_4_2","start":6.056,"end":6.437,"hl":false}]},{"id":"cap_4","start":6.733,"end":8.39,"words":[{"id":"w_5_0","start":6.793,"end":7.135,"hl":false},{"id":"w_5_1","start":7.148,"end":7.451,"hl":false},{"id":"w_5_2","start":7.464,"end":7.977,"hl":false},{"id":"w_5_3","start":7.99,"end":8.187,"hl":false},{"id":"w_5_4","start":8.201,"end":8.477,"hl":false}]},{"id":"cap_5","start":8.43,"end":9.482,"words":[{"id":"w_6_0","start":8.49,"end":8.779,"hl":false},{"id":"w_6_1","start":8.793,"end":8.924,"hl":false},{"id":"w_6_2","start":8.937,"end":9.345,"hl":false}]},{"id":"cap_6","start":9.522,"end":11.046,"words":[{"id":"w_7_0","start":9.582,"end":10.069,"hl":false},{"id":"w_7_1","start":10.082,"end":10.135,"hl":false},{"id":"w_7_2","start":10.148,"end":10.806,"hl":false}]},{"id":"cap_7","start":12.53,"end":14.33,"words":[{"id":"w_8_0","start":12.59,"end":12.826,"hl":false},{"id":"w_8_1","start":12.84,"end":12.909,"hl":false},{"id":"w_8_2","start":12.923,"end":13.326,"hl":false},{"id":"w_8_3","start":13.34,"end":13.507,"hl":false},{"id":"w_8_4","start":13.521,"end":14.09,"hl":false}]},{"id":"cap_8","start":14.93,"end":16.674,"words":[{"id":"w_9_0","start":14.99,"end":15.184,"hl":false},{"id":"w_9_1","start":15.198,"end":15.559,"hl":false},{"id":"w_9_2","start":15.573,"end":16.434,"hl":false}]},{"id":"cap_9","start":17.13,"end":19.737,"words":[{"id":"w_10_0","start":17.19,"end":17.345,"hl":false},{"id":"w_10_1","start":17.358,"end":17.654,"hl":false},{"id":"w_10_2","start":17.667,"end":18.015,"hl":false},{"id":"w_10_3","start":18.028,"end":18.311,"hl":false},{"id":"w_10_4","start":18.324,"end":19.071,"hl":false},{"id":"w_10_5","start":19.084,"end":19.497,"hl":true}]},{"id":"cap_10","start":20.43,"end":22.382,"words":[{"id":"w_11_0","start":20.49,"end":20.847,"hl":false},{"id":"w_11_1","start":20.861,"end":21.081,"hl":false},{"id":"w_11_2","start":21.094,"end":21.383,"hl":false},{"id":"w_11_3","start":21.397,"end":21.534,"hl":false},{"id":"w_11_4","start":21.548,"end":22.001,"hl":false},{"id":"w_11_5","start":22.015,"end":22.468,"hl":false}]},{"id":"cap_11","start":22.422,"end":24.167,"words":[{"id":"w_12_0","start":22.482,"end":23.086,"hl":false},{"id":"w_12_1","start":23.1,"end":23.169,"hl":false},{"id":"w_12_2","start":23.182,"end":23.718,"hl":false},{"id":"w_12_3","start":23.732,"end":24.116,"hl":false},{"id":"w_12_4","start":24.13,"end":24.254,"hl":false}]},{"id":"cap_12","start":24.207,"end":26.238,"words":[{"id":"w_13_0","start":24.267,"end":24.405,"hl":false},{"id":"w_13_1","start":24.419,"end":24.817,"hl":false},{"id":"w_13_2","start":24.831,"end":24.941,"hl":false},{"id":"w_13_3","start":24.954,"end":25.435,"hl":false},{"id":"w_13_4","start":25.449,"end":25.998,"hl":false}]},{"id":"cap_13","start":28.13,"end":29.613,"words":[{"id":"w_14_0","start":28.19,"end":28.398,"hl":false},{"id":"w_14_1","start":28.411,"end":28.971,"hl":false},{"id":"w_14_2","start":28.984,"end":29.258,"hl":false},{"id":"w_14_3","start":29.271,"end":29.7,"hl":false}]},{"id":"cap_14","start":29.653,"end":31.099,"words":[{"id":"w_15_0","start":29.713,"end":29.831,"hl":false},{"id":"w_15_1","start":29.844,"end":30.156,"hl":false},{"id":"w_15_2","start":30.169,"end":30.286,"hl":false},{"id":"w_15_3","start":30.299,"end":30.43,"hl":false},{"id":"w_15_4","start":30.443,"end":30.859,"hl":false}]},{"id":"cap_15","start":31.23,"end":33.178,"words":[{"id":"w_16_0","start":31.29,"end":31.695,"hl":false},{"id":"w_16_1","start":31.992,"end":32.409,"hl":false},{"id":"w_16_2","start":32.421,"end":32.576,"hl":false},{"id":"w_16_3","start":32.588,"end":33.266,"hl":false}]},{"id":"cap_16","start":33.218,"end":34.88,"words":[{"id":"w_17_0","start":33.278,"end":33.635,"hl":false},{"id":"w_17_1","start":33.647,"end":34.183,"hl":false},{"id":"w_17_2","start":34.195,"end":34.29,"hl":false},{"id":"w_17_3","start":34.302,"end":34.409,"hl":false},{"id":"w_17_4","start":34.421,"end":34.73,"hl":false},{"id":"w_17_5","start":34.742,"end":34.969,"hl":false}]},{"id":"cap_17","start":34.92,"end":35.72,"words":[{"id":"w_18_0","start":34.98,"end":35.48,"hl":false}]},{"id":"cap_18","start":36.33,"end":37.907,"words":[{"id":"w_19_0","start":36.39,"end":36.947,"hl":false},{"id":"w_19_1","start":36.961,"end":37.667,"hl":true}]},{"id":"cap_19","start":38.388,"end":40.142,"words":[{"id":"w_20_0","start":38.448,"end":38.67,"hl":false},{"id":"w_20_1","start":38.683,"end":38.868,"hl":false},{"id":"w_20_2","start":38.881,"end":39.314,"hl":false},{"id":"w_20_3","start":39.326,"end":39.512,"hl":false},{"id":"w_20_4","start":39.524,"end":39.995,"hl":false}]},{"id":"cap_20","start":40.182,"end":42.11,"words":[{"id":"w_21_0","start":40.242,"end":40.552,"hl":false},{"id":"w_21_1","start":40.564,"end":40.787,"hl":false},{"id":"w_21_2","start":40.799,"end":41.121,"hl":false},{"id":"w_21_3","start":41.133,"end":41.517,"hl":true},{"id":"w_21_4","start":41.529,"end":41.591,"hl":false},{"id":"w_21_5","start":41.604,"end":42.198,"hl":false}]},{"id":"cap_21","start":42.15,"end":43.7,"words":[{"id":"w_22_0","start":42.21,"end":42.334,"hl":false},{"id":"w_22_1","start":42.346,"end":42.47,"hl":false},{"id":"w_22_2","start":42.482,"end":42.742,"hl":false},{"id":"w_22_3","start":42.755,"end":43.46,"hl":false}]},{"id":"cap_22","start":44.38,"end":46.113,"words":[{"id":"w_23_0","start":44.44,"end":44.733,"hl":false},{"id":"w_23_1","start":44.746,"end":45.218,"hl":false},{"id":"w_23_2","start":45.231,"end":45.562,"hl":false},{"id":"w_23_3","start":45.575,"end":45.983,"hl":false}]},{"id":"cap_23","start":46.153,"end":47.448,"words":[{"id":"w_24_0","start":46.213,"end":46.417,"hl":false},{"id":"w_24_1","start":46.43,"end":46.787,"hl":false},{"id":"w_24_2","start":46.8,"end":46.889,"hl":false},{"id":"w_24_3","start":46.902,"end":47.208,"hl":false}]},{"id":"cap_24","start":47.73,"end":49.427,"words":[{"id":"w_25_0","start":47.79,"end":47.974,"hl":false},{"id":"w_25_1","start":47.987,"end":48.08,"hl":false},{"id":"w_25_2","start":48.093,"end":48.395,"hl":false},{"id":"w_25_3","start":48.408,"end":48.514,"hl":false},{"id":"w_25_4","start":48.527,"end":49.277,"hl":false}]},{"id":"cap_25","start":49.467,"end":50.754,"words":[{"id":"w_26_0","start":49.527,"end":49.922,"hl":false},{"id":"w_26_1","start":49.935,"end":50.264,"hl":false},{"id":"w_26_2","start":50.277,"end":50.514,"hl":false}]},{"id":"cap_26","start":51.63,"end":52.938,"words":[{"id":"w_27_0","start":51.69,"end":51.886,"hl":false},{"id":"w_27_1","start":51.898,"end":52.107,"hl":false},{"id":"w_27_2","start":52.119,"end":52.425,"hl":true},{"id":"w_27_3","start":52.438,"end":52.903,"hl":true},{"id":"w_27_4","start":52.916,"end":53.026,"hl":false}]},{"id":"cap_27","start":52.978,"end":55.325,"words":[{"id":"w_28_0","start":53.038,"end":53.565,"hl":false},{"id":"w_28_1","start":53.835,"end":54.006,"hl":false},{"id":"w_28_2","start":54.018,"end":54.46,"hl":false},{"id":"w_28_3","start":54.472,"end":54.619,"hl":false},{"id":"w_28_4","start":54.631,"end":55.085,"hl":true}]},{"id":"cap_28","start":55.38,"end":56.779,"words":[{"id":"w_29_0","start":55.44,"end":55.629,"hl":false},{"id":"w_29_1","start":55.64,"end":55.841,"hl":false},{"id":"w_29_2","start":55.853,"end":55.959,"hl":false},{"id":"w_29_3","start":55.971,"end":56.112,"hl":false},{"id":"w_29_4","start":56.124,"end":56.607,"hl":false}]},{"id":"cap_29","start":56.819,"end":58.111,"words":[{"id":"w_30_0","start":56.879,"end":57.079,"hl":false},{"id":"w_30_1","start":57.091,"end":57.185,"hl":false},{"id":"w_30_2","start":57.197,"end":57.598,"hl":false},{"id":"w_30_3","start":57.61,"end":57.787,"hl":false},{"id":"w_30_4","start":57.798,"end":58.058,"hl":false},{"id":"w_30_5","start":58.07,"end":58.199,"hl":false}]},{"id":"cap_30","start":58.151,"end":59.76,"words":[{"id":"w_31_0","start":58.211,"end":58.671,"hl":false},{"id":"w_31_1","start":58.683,"end":59.025,"hl":false},{"id":"w_31_2","start":59.037,"end":59.119,"hl":false},{"id":"w_31_3","start":59.131,"end":59.52,"hl":false}]}];
+      const tl = gsap.timeline({ paused: true });
+
+      for (const g of GROUPS) {
+        const gEl = "#" + g.id;
+        // Group appears cleanly right as its first word enters (never nested fade multiplication!)
+        tl.set(gEl, { opacity: 1, visibility: "visible" }, g.start);
+
+        for (const w of g.words) {
+          const wEl = "#" + w.id;
+          const dur = Math.min(0.22, Math.max(0.11, (w.end - w.start) * 0.72));
+          tl.fromTo(
+            wEl,
+            { opacity: 0, y: 12, scale: w.hl ? 0.94 : 0.98 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: w.hl ? 1.07 : 1.0,
+              duration: dur,
+              ease: "power3.out",
+            },
+            Math.max(g.start, w.start - 0.03),
+          );
+          if (w.hl) {
+            // Subtle warm settle after emphasis highlight lands
+            tl.to(wEl, { scale: 1.02, duration: 0.22, ease: "power2.out" }, w.end);
+          }
+        }
+
+        // Smooth fade-out + hard kill so no stale caption can linger on seek!
+        const exitDur = 0.13;
+        const exitStart = Math.max(g.start + 0.15, g.end - exitDur);
+        tl.fromTo(gEl, { opacity: 1 }, { opacity: 0, duration: exitDur, ease: "power2.in" }, exitStart);
+        tl.set(gEl, { opacity: 0, visibility: "hidden" }, g.end);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

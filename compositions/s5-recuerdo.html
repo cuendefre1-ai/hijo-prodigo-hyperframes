@@ -1,0 +1,158 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #253B4D;
+    }
+    #s5-memory-mask {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 960px;
+    }
+    #s5-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 960px;
+    }
+    #s5-warm-bloom {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 38% 54%, rgba(216, 179, 106, 0.52) 0%, rgba(248, 245, 240, 0.18) 52%, rgba(248, 245, 240, 0) 100%);
+      opacity: 0;
+      z-index: 25;
+      pointer-events: none;
+    }
+    /* Soft cream top scrim for elegant dark-blue serif title readability on warm memory background */
+    #s5-scrim-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 540px;
+      background: linear-gradient(to bottom, rgba(248, 245, 240, 0.85) 0%, rgba(248, 245, 240, 0.45) 55%, rgba(248, 245, 240, 0) 100%);
+      z-index: 30;
+      pointer-events: none;
+    }
+    #s5-scrim-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 1080px;
+      height: 920px;
+      background: linear-gradient(to top, rgba(24, 27, 32, 0.88) 0%, rgba(24, 27, 32, 0.68) 62%, rgba(24, 27, 32, 0) 100%);
+      z-index: 30;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <!-- Circular Mask Iris Transition unveiling the Warm Cream Memory (cream scrim clipped cleanly inside iris!) -->
+    <div id="s5-memory-mask" data-layout-ignore="true">
+      <div id="s5-camera" data-layout-ignore="true">
+        <svg id="s5-world" viewBox="0 165 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
+      </div>
+      <div id="s5-scrim-top" data-layout-ignore="true"></div>
+    </div>
+
+    <div id="s5-warm-bloom" data-layout-ignore="true"></div>
+    <canvas id="s5-atmo" class="atmo-canvas" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <div id="s5-scrim-bottom" data-layout-ignore="true"></div>
+    <div class="cinema-vignette" data-layout-ignore="true"></div>
+
+    <div class="story-title-band">
+      <div id="s5-title" class="story-title on-light" style="opacity: 0;">
+        Entonces recordó su <span class="gold">hogar</span>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const Art = window.ProdigalArt;
+      const Atmo = window.ProdigalAtmosphere;
+
+      document.getElementById("s5-world").innerHTML = `
+        ${Art.sharedDefs("s5")}
+        <rect x="0" y="0" width="1080" height="2250" fill="#F2E9DB" />
+        ${Art.homeMemoryInterior("s5")}
+      `;
+
+      const canvas = document.getElementById("s5-atmo");
+      const tl = gsap.timeline({ paused: true });
+
+      // Smooth Mask Iris opening from cold slate into warm glowing home memory!
+      tl.fromTo(
+        "#s5-memory-mask",
+        { clipPath: "circle(10% at 38% 46%)" },
+        { clipPath: "circle(130% at 38% 46%)", duration: 1.35, ease: "power3.inOut" },
+        0,
+      );
+
+      // Gentle camera glide from warm oil lamp & bread table toward the waiting Father by the window
+      tl.fromTo(
+        "#s5-camera",
+        { scale: 1.08, x: 34, y: 12, filter: "blur(6px)" },
+        { scale: 1.0, x: 0, y: 0, filter: "blur(0px)", duration: 1.2, ease: "power3.out" },
+        0,
+      );
+      tl.to("#s5-camera", { scale: 1.1, x: -46, y: -16, duration: 6.8, ease: "power1.inOut" }, 1.2);
+
+      // Slowly increasing warm light throughout the memory!
+      tl.fromTo("#s5-warm-bloom", { opacity: 0.12 }, { opacity: 0.92, duration: 7.5, ease: "power1.inOut" }, 0.4);
+
+      // Story Title
+      tl.fromTo(
+        "#s5-title",
+        { opacity: 0, filter: "blur(8px)", y: 12 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.42, ease: "power3.out" },
+        0.75,
+      );
+      tl.to("#s5-title", { opacity: 0, filter: "blur(6px)", duration: 0.35, ease: "power2.in" }, 7.45);
+
+      const clock = { t: 0 };
+      function renderFrame(t) {
+        // Living terracotta oil-lamp flicker & steadily growing warm aura!
+        const flame = document.getElementById("s5-flame");
+        const aura = document.getElementById("s5-lamp-aura-big");
+        const fatherBody = document.getElementById("s5-father-body");
+
+        const flicker = 1 + Math.sin(t * 7.2) * 0.06 + Math.cos(t * 11.4) * 0.04;
+        const glowGrow = 0.55 + Math.min(1, t / 7.0) * 0.42;
+
+        if (flame) {
+          flame.setAttribute("transform", `translate(60, -34) scale(${(0.96 + Math.sin(t * 5.5) * 0.05).toFixed(3)}, ${flicker.toFixed(3)})`);
+        }
+        if (aura) {
+          aura.setAttribute("r", (360 + glowGrow * 210).toFixed(1));
+          aura.setAttribute("opacity", (0.45 + glowGrow * 0.4).toFixed(3));
+        }
+        if (fatherBody) {
+          fatherBody.setAttribute("transform", `translate(0, ${(Math.sin(t * 1.4) * 2.5).toFixed(2)})`);
+        }
+
+        // Expanding warm volumetric rays (appearing smoothly after iris opens!)
+        const irisOpen = Math.max(0, Math.min(1, (t - 0.5) / 1.1));
+        Atmo.draw(canvas, t, {
+          seed: 505,
+          rays: { originX: 650, originY: 455, color: "#D8B36A", intensity: irisOpen * (0.45 + glowGrow * 0.65) },
+          dust: { count: 52, color: "#FFFDF9", intensity: 0.55 + glowGrow * 0.4, speed: 0.55, size: 1.15 },
+        });
+      }
+
+      tl.fromTo(clock, { t: 0 }, { t: 8.0, duration: 8.0, ease: "none", onUpdate: () => renderFrame(clock.t) }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s5"] = tl;
+      renderFrame(0);
+    })();
+  </script>
+</template>

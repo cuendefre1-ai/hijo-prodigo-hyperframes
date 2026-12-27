@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>El hijo que se fue… y el padre que nunca dejó de esperar</title>
+    <link rel="stylesheet" href="assets/css/theme.css" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/atmosphere.js"></script>
+    <script src="assets/js/world-art.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #253B4D;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 10;
+      }
+      #captions {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        z-index: 60;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="60"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <!-- TRACK 0: 9 CINEMATIC STORY SCENES (EXACT 0.0s -> 60.0s STRUCTURE) -->
+      <div
+        id="s1"
+        class="clip scene-host"
+        data-composition-id="s1"
+        data-composition-src="compositions/s1-abandono.html"
+        data-start="0"
+        data-duration="5"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="s2"
+        class="clip scene-host"
+        data-composition-id="s2"
+        data-composition-src="compositions/s2-distancia.html"
+        data-start="5"
+        data-duration="7"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="s3"
+        class="clip scene-host"
+        data-composition-id="s3"
+        data-composition-src="compositions/s3-perdida.html"
+        data-start="12"
+        data-duration="8"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="s4"
+        class="clip scene-host"
+        data-composition-id="s4"
+        data-composition-src="compositions/s4-punto-bajo.html"
+        data-start="20"
+        data-duration="8"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="s5"
+        class="clip scene-host"
+        data-composition-id="s5"
+        data-composition-src="compositions/s5-recuerdo.html"
+        data-start="28"
+        data-duration="8"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="s6"
+        class="clip scene-host"
+        data-composition-id="s6"
+        data-composition-src="compositions/s6-regreso.html"
+        data-start="36"
+        data-duration="8"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="s7"
+        class="clip scene-host"
+        data-composition-id="s7"
+        data-composition-src="compositions/s7-padre-corre.html"
+        data-start="44"
+        data-duration="8"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="s8"
+        class="clip scene-host"
+        data-composition-id="s8"
+        data-composition-src="compositions/s8-abrazo.html"
+        data-start="52"
+        data-duration="5"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+      <div
+        id="s9"
+        class="clip scene-host"
+        data-composition-id="s9"
+        data-composition-src="compositions/s9-ensenanza.html"
+        data-start="57"
+        data-duration="3"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="0"
+        data-track-kind="graphics"
+      ></div>
+
+      <!-- TRACK 1: WORD-BY-WORD KINETIC CAPTIONS -->
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="60"
+        data-width="1080"
+        data-height="1920"
+        data-track-index="1"
+        data-track-kind="captions"
+      ></div>
+
+      <!-- TRACK 2: LATIN AMERICAN SPANISH NARRATION (CLEAR & WARM ABOVE MUSIC) -->
+      <audio
+        id="audio-narration"
+        class="clip"
+        src="assets/audio/narration.wav"
+        data-start="0"
+        data-duration="60"
+        data-track-index="2"
+        data-volume="1.12"
+      ></audio>
+
+      <!-- TRACK 3: ORIGINAL PIANO + CELLO + STRINGS SCORE (DYNAMIC DUCKING & SWELLS) -->
+      <audio
+        id="audio-score"
+        class="clip"
+        src="assets/audio/score.wav"
+        data-start="0"
+        data-duration="60"
+        data-track-index="3"
+        data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0.30},{&quot;t&quot;:4.8,&quot;v&quot;:0.30},{&quot;t&quot;:5.3,&quot;v&quot;:0.38},{&quot;t&quot;:5.6,&quot;v&quot;:0.28},{&quot;t&quot;:10.8,&quot;v&quot;:0.30},{&quot;t&quot;:11.5,&quot;v&quot;:0.50},{&quot;t&quot;:11.95,&quot;v&quot;:0.12},{&quot;t&quot;:13.2,&quot;v&quot;:0.22},{&quot;t&quot;:20.0,&quot;v&quot;:0.24},{&quot;t&quot;:26.2,&quot;v&quot;:0.26},{&quot;t&quot;:27.4,&quot;v&quot;:0.38},{&quot;t&quot;:28.2,&quot;v&quot;:0.30},{&quot;t&quot;:35.7,&quot;v&quot;:0.36},{&quot;t&quot;:36.4,&quot;v&quot;:0.28},{&quot;t&quot;:43.6,&quot;v&quot;:0.38},{&quot;t&quot;:44.4,&quot;v&quot;:0.30},{&quot;t&quot;:47.4,&quot;v&quot;:0.42},{&quot;t&quot;:47.9,&quot;v&quot;:0.34},{&quot;t&quot;:50.7,&quot;v&quot;:0.56},{&quot;t&quot;:51.8,&quot;v&quot;:0.42},{&quot;t&quot;:55.2,&quot;v&quot;:0.44},{&quot;t&quot;:55.6,&quot;v&quot;:0.32},{&quot;t&quot;:57.2,&quot;v&quot;:0.36},{&quot;t&quot;:59.5,&quot;v&quot;:0.28},{&quot;t&quot;:60.0,&quot;v&quot;:0.0}]}]}"
+      ></audio>
+
+      <!-- TRACK 4: SEQUENTIAL FOLEY SFX (DOOR, FOOTSTEPS, WIND, RETURNING & RUNNING STEPS, FINAL CHIME) -->
+      <audio
+        id="sfx-door"
+        class="clip"
+        src="assets/audio/sfx-door.wav"
+        data-start="0.15"
+        data-duration="2.1"
+        data-track-index="4"
+        data-volume="0.45"
+        data-fade-out="0.3"
+      ></audio>
+      <audio
+        id="sfx-steps-away"
+        class="clip"
+        src="assets/audio/sfx-steps-away.wav"
+        data-start="2.4"
+        data-duration="5.0"
+        data-track-index="4"
+        data-volume="0.36"
+        data-fade-in="0.2"
+        data-fade-out="1.2"
+      ></audio>
+      <audio
+        id="sfx-wind"
+        class="clip"
+        src="assets/audio/sfx-wind.wav"
+        data-start="12.0"
+        data-duration="15.8"
+        data-track-index="4"
+        data-volume="0.42"
+        data-fade-in="0.25"
+        data-fade-out="1.6"
+      ></audio>
+      <audio
+        id="sfx-steps-return"
+        class="clip"
+        src="assets/audio/sfx-steps-return.wav"
+        data-start="36.2"
+        data-duration="7.4"
+        data-track-index="4"
+        data-volume="0.38"
+        data-fade-in="0.5"
+        data-fade-out="0.8"
+      ></audio>
+      <audio
+        id="sfx-steps-run"
+        class="clip"
+        src="assets/audio/sfx-steps-run.wav"
+        data-start="47.45"
+        data-duration="4.0"
+        data-track-index="4"
+        data-volume="0.44"
+        data-fade-in="0.2"
+        data-fade-out="0.45"
+      ></audio>
+      <audio
+        id="sfx-chime"
+        class="clip"
+        src="assets/audio/sfx-chime.wav"
+        data-start="57.12"
+        data-duration="2.55"
+        data-track-index="4"
+        data-volume="0.38"
+        data-fade-out="0.85"
+      ></audio>
+
+      <!-- TRACK 5: LAYERED LIGHT RAIN & SUBTLE BREATHY TRANSITIONS -->
+      <audio
+        id="sfx-whoosh-1"
+        class="clip"
+        src="assets/audio/sfx-whoosh.wav"
+        data-start="4.85"
+        data-duration="0.9"
+        data-track-index="5"
+        data-volume="0.22"
+        data-fade-out="0.25"
+      ></audio>
+      <audio
+        id="sfx-rain"
+        class="clip"
+        src="assets/audio/sfx-rain.wav"
+        data-start="15.2"
+        data-duration="12.5"
+        data-track-index="5"
+        data-volume="0.32"
+        data-fade-in="1.4"
+        data-fade-out="1.8"
+      ></audio>
+      <audio
+        id="sfx-whoosh-2"
+        class="clip"
+        src="assets/audio/sfx-whoosh.wav"
+        data-start="27.85"
+        data-duration="0.9"
+        data-track-index="5"
+        data-volume="0.24"
+        data-fade-out="0.25"
+      ></audio>
+      <audio
+        id="sfx-whoosh-3"
+        class="clip"
+        src="assets/audio/sfx-whoosh.wav"
+        data-start="47.2"
+        data-duration="0.85"
+        data-track-index="5"
+        data-volume="0.24"
+        data-fade-out="0.25"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 60 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

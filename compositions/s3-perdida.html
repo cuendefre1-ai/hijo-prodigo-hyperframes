@@ -1,0 +1,188 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #253B4D;
+    }
+    #s3-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 1040px;
+    }
+    #s3-title-1,
+    #s3-title-2 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-camera" data-layout-ignore="true">
+      <svg id="s3-world" viewBox="0 225 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
+    </div>
+
+    <canvas id="s3-atmo" class="atmo-canvas" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <div class="scrim-top" data-layout-ignore="true"></div>
+    <div class="scrim-bottom" data-layout-ignore="true"></div>
+    <div class="cinema-vignette" data-layout-ignore="true"></div>
+
+    <div class="story-title-band">
+      <div id="s3-title-1" class="story-title" style="opacity: 0;">
+        Pero el dinero se terminó.
+      </div>
+      <div id="s3-title-2" class="story-title" style="opacity: 0;">
+        Y los amigos <span class="gold">también</span>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const Art = window.ProdigalArt;
+      const Atmo = window.ProdigalAtmosphere;
+
+      document.getElementById("s3-world").innerHTML = `
+        ${Art.sharedDefs("s3")}
+        <defs>
+          <linearGradient id="s3-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1A2B38" />
+            <stop offset="46%" stop-color="#253B4D" />
+            <stop offset="78%" stop-color="#4A6270" />
+            <stop offset="100%" stop-color="#2E3C46" />
+          </linearGradient>
+          <linearGradient id="s3-stone-wall" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1E303E" />
+            <stop offset="52%" stop-color="#354C5C" />
+            <stop offset="100%" stop-color="#4F6673" />
+          </linearGradient>
+        </defs>
+
+        <!-- Cold blue-grey sky of sudden solitude -->
+        <rect x="0" y="0" width="1080" height="2250" fill="url(#s3-sky)" />
+
+        <!-- Pale cold moonlight halo through mist -->
+        <circle cx="820" cy="610" r="210" fill="#A5BAC6" opacity="0.14" filter="url(#s3-strong-glow)" />
+
+        <!-- Cold empty arched alleyway walls & receding shadows -->
+        <g id="s3-alley">
+          <!-- Distant muted terracotta-grey buildings (loss tone #B97863 muted in shadow) -->
+          <rect x="640" y="650" width="440" height="630" fill="#3B4954" />
+          <path d="M680 1240 L680 860 C680 780 755 735 830 735 C905 735 980 780 980 860 L980 1240 Z" fill="#233442" />
+          <!-- Left cold stone wall where the Son leans alone -->
+          <polygon points="0,480 465,610 465,1270 0,1360" fill="url(#s3-stone-wall)" />
+          <!-- Subtle terracotta weathered plaster patch (loss accent) -->
+          <polygon points="110,760 390,820 390,1190 110,1215" fill="#B97863" opacity="0.14" />
+          <!-- Cold stone archway foreground left edge -->
+          <path d="M0 320 L180 320 C95 450 80 650 80 1920 L0 1920 Z" fill="#182530" opacity="0.88" />
+        </g>
+
+        <!-- Cobblestone empty ground -->
+        <rect x="0" y="1235" width="1080" height="1020" fill="#22313D" />
+        <ellipse cx="540" cy="1295" rx="460" ry="70" fill="#607D8B" opacity="0.16" />
+
+        <!-- Vanishing Silhouetted "Friends" walking away & dissolving into mist! -->
+        <g id="s3-ghost-friends" fill="#1E303E">
+          <g id="s3-ghost-1" transform="translate(765, 1235) scale(0.68)">
+            <ellipse cx="0" cy="-210" rx="22" ry="26" />
+            <path d="M-32 -175 C-10 -190 16 -190 32 -170 L38 0 L-38 0 Z" />
+          </g>
+          <g id="s3-ghost-2" transform="translate(865, 1225) scale(0.62)">
+            <ellipse cx="0" cy="-210" rx="22" ry="26" />
+            <path d="M-32 -175 C-10 -190 16 -190 32 -170 L38 0 L-38 0 Z" />
+          </g>
+          <g id="s3-ghost-3" transform="translate(945, 1218) scale(0.55)">
+            <ellipse cx="0" cy="-210" rx="22" ry="26" />
+            <path d="M-32 -175 C-10 -190 16 -190 32 -170 L38 0 L-38 0 Z" />
+          </g>
+        </g>
+
+        <!-- HERO: YOUNG SON SEATED ALONE WITH EMPTY LEATHER BAG -->
+        ${Art.sonSeatedEmptyBag("s3")}
+      `;
+
+      const canvas = document.getElementById("s3-atmo");
+      const tl = gsap.timeline({ paused: true });
+
+      // Dramatic zoom-out from intimate empty bag to vast lonely empty alley!
+      tl.fromTo(
+        "#s3-camera",
+        { scale: 1.16, x: -24, y: -62 },
+        { scale: 1.0, x: 0, y: 0, duration: 8.0, ease: "power2.out" },
+        0,
+      );
+
+      // Ghost friends vanish into the mist (0.2s -> 3.4s)
+      tl.fromTo(
+        "#s3-ghost-friends",
+        { opacity: 0.78, x: 0 },
+        { opacity: 0, x: 110, duration: 3.2, ease: "power2.in" },
+        0.2,
+      );
+
+      // Titles: Two stark sequential poetic beats (clean tl.to exits!)
+      tl.fromTo(
+        "#s3-title-1",
+        { opacity: 0, filter: "blur(8px)", y: 12 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "power3.out" },
+        0.35,
+      );
+      tl.to("#s3-title-1", { opacity: 0, filter: "blur(8px)", y: -10, duration: 0.28, ease: "power2.in" }, 3.25);
+      tl.fromTo(
+        "#s3-title-2",
+        { opacity: 0, filter: "blur(8px)", y: 12 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.36, ease: "power3.out" },
+        3.6,
+      );
+      tl.to("#s3-title-2", { opacity: 0, duration: 0.28, ease: "power2.in" }, 7.55);
+
+      const clock = { t: 0 };
+      function renderFrame(t) {
+        // Gentle hopeless shake of the empty bag & falling dust trickle
+        const bag = document.getElementById("s3-empty-bag");
+        const dust = document.getElementById("s3-bag-dust");
+        const head = document.getElementById("s3-son-head");
+
+        if (bag) {
+          const sway = Math.sin(t * 2.2) * (t < 3.5 ? 7 : 2.5);
+          bag.setAttribute("transform", `translate(86, 56) rotate(${sway.toFixed(2)})`);
+        }
+        if (dust) {
+          const drop = (t * 36) % 75;
+          const dustAlpha = Math.max(0, 1 - t / 4.2);
+          dust.setAttribute("transform", `translate(0, ${drop.toFixed(1)})`);
+          dust.setAttribute("opacity", dustAlpha.toFixed(3));
+        }
+        if (head) {
+          const droop = 22 + Math.min(1, t / 4.5) * 10;
+          head.setAttribute("transform", `translate(26, -242) rotate(${droop.toFixed(2)})`);
+        }
+
+        // Light rain softly starts entering halfway through Scene 3 (t = 3.2s -> 8.0s)
+        const rainIntensity = Math.max(0, Math.min(0.68, (t - 3.2) / 3.0));
+        Atmo.draw(canvas, t, {
+          seed: 303,
+          wind: { color: "#A5BAC6", intensity: 1.05, dir: 1 },
+          leaves: { count: 11, color: "#77716B", altColor: "#607D8B", dir: 1, speed: 1.15, alpha: 0.65 },
+          rain: { intensity: rainIntensity, color: "#C8D8E0", slant: -0.18 },
+          dust: { count: 22, color: "#8DA4B2", intensity: 0.35, speed: 0.55, size: 0.9 },
+          shadowDrift: { alpha: 0.2, speed: 62 },
+        });
+      }
+
+      tl.fromTo(clock, { t: 0 }, { t: 8.0, duration: 8.0, ease: "none", onUpdate: () => renderFrame(clock.t) }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3"] = tl;
+      renderFrame(0);
+    })();
+  </script>
+</template>

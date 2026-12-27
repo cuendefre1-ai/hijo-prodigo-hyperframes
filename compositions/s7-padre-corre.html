@@ -1,0 +1,227 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #D8B36A;
+    }
+    #s7-beat-spot,
+    #s7-beat-run {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 980px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <!-- BEAT 7A (0.0 - 3.5s local): Father outside the house spots the distant silhouette on the road! -->
+    <div id="s7-beat-spot" data-layout-ignore="true">
+      <svg id="s7-spot-svg" viewBox="0 225 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
+    </div>
+
+    <!-- BEAT 7B (3.35 - 8.0s local): Dynamic cut — THE FATHER RUNS DOWN THE GOLDEN PATH! -->
+    <div id="s7-beat-run" data-layout-ignore="true" style="opacity: 0;">
+      <svg id="s7-run-svg" viewBox="0 225 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
+    </div>
+
+    <canvas id="s7-atmo" class="atmo-canvas" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <div class="scrim-top" data-layout-ignore="true"></div>
+    <div class="scrim-bottom" data-layout-ignore="true"></div>
+    <div class="cinema-vignette" data-layout-ignore="true"></div>
+
+    <div class="story-title-band">
+      <div id="s7-title" class="story-title" style="opacity: 0;">
+        Pero su padre ya lo estaba <span class="gold">esperando</span>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const Art = window.ProdigalArt;
+      const Atmo = window.ProdigalAtmosphere;
+
+      // ---- BEAT 7A: FATHER OUTSIDE HOUSE SPOTTING DISTANT SON ----
+      document.getElementById("s7-spot-svg").innerHTML = `
+        ${Art.sharedDefs("s7a")}
+        <defs>
+          <linearGradient id="s7a-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3E586B" />
+            <stop offset="35%" stop-color="#B98E6B" />
+            <stop offset="68%" stop-color="#E4C487" />
+            <stop offset="100%" stop-color="#F8F5F0" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="1080" height="2250" fill="url(#s7a-sky)" />
+        <circle cx="820" cy="880" r="240" fill="url(#s7a-warm-glow)" opacity="0.82" />
+
+        <!-- Golden valley hills stretching to the right -->
+        <path d="M-80 1090 Q340 1010 720 1080 Q930 1045 1160 1095 L1160 2250 L-80 2250 Z" fill="#9D9682" />
+        <path d="M-80 1180 Q320 1135 690 1205 Q920 1235 1160 1190 L1160 2250 L-80 2250 Z" fill="#B5A184" />
+
+        <!-- Distant winding road where the tiny returning Son silhouette appears! -->
+        <path d="M480 1225 C640 1190 770 1145 920 1085 L975 1095 C855 1170 725 1235 555 1295 Z" fill="#E8D8BC" opacity="0.78" />
+        <!-- Tiny far-off returning Son silhouette in golden haze -->
+        <g id="s7-distant-son" transform="translate(888, 1096) scale(0.22)">
+          ${Art.sonRig({ id: "s7-far-son", prefix: "s7a", worn: true, hasBag: false, mood: "repentant", facing: -1, rimColor: "#FFFDF9" })}
+        </g>
+
+        <!-- Father's House terrace on left -->
+        ${Art.fathersHouse({ x: 168, y: 1215, scale: 0.86, prefix: "s7a", doorOpen: true, doorId: "s7-door", glowOpacity: 0.92 })}
+        ${Art.oliveTree({ x: 85, y: 1230, scale: 0.85, flip: 1, shade: "dawn", id: "s7-tree-l" })}
+
+        <!-- THE ELDERLY FATHER outside the doorway leaning forward in sudden recognition! -->
+        <g id="s7-father-spot-pos" transform="translate(390, 1275) scale(1.02)">
+          ${Art.fatherRig({ id: "s7a-father", prefix: "s7a", facing: 1, running: false, rimColor: "#FFFDF9" })}
+        </g>
+      `;
+
+      // ---- BEAT 7B: HERO RUNNING TRACKING SHOT! FATHER RUNNING WITH OPEN ARMS ----
+      document.getElementById("s7-run-svg").innerHTML = `
+        ${Art.sharedDefs("s7b")}
+        <defs>
+          <linearGradient id="s7b-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#486477" />
+            <stop offset="32%" stop-color="#C89F72" />
+            <stop offset="68%" stop-color="#E9CB8E" />
+            <stop offset="100%" stop-color="#FFFDF9" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="1080" height="2250" fill="url(#s7b-sky)" />
+        <circle cx="780" cy="780" r="320" fill="url(#s7b-warm-glow)" opacity="0.92" />
+
+        <!-- Fast-scrolling parallax golden hills & roadside olive trees -->
+        <g id="s7-run-hills-far">
+          <path d="M-240 1070 Q120 970 480 1045 Q860 960 1320 1055 L1320 2250 L-240 2250 Z" fill="#9A9A84" />
+        </g>
+        <g id="s7-run-hills-mid">
+          <path d="M-240 1150 Q260 1085 740 1165 Q1060 1125 1420 1160 L1420 2250 L-240 2250 Z" fill="#A99577" />
+          ${Art.oliveTree({ x: 240, y: 1175, scale: 0.78, flip: 1, shade: "dawn", id: "s7-run-tree-1" })}
+          ${Art.oliveTree({ x: 960, y: 1165, scale: 0.72, flip: -1, shade: "dawn", id: "s7-run-tree-2" })}
+        </g>
+
+        <!-- Wide golden dirt road sweeping under the running Father -->
+        <rect x="0" y="1215" width="1080" height="1050" fill="#8C785E" />
+        <path d="M-40 1230 L1120 1230 L1120 1420 L-40 1420 Z" fill="#DEC8A4" opacity="0.72" />
+
+        <!-- Golden kicked-up dust clouds behind the Father's running sandals -->
+        <g id="s7-run-dust" fill="#FFFDF9" opacity="0.58" filter="url(#s7b-soft-glow)">
+          <circle cx="385" cy="1315" r="28" />
+          <circle cx="335" cy="1325" r="22" />
+          <circle cx="290" cy="1308" r="16" />
+        </g>
+
+        <!-- THE ELDERLY FATHER RUNNING FULL-SPEED WITH BILLOWING DEEP-BLUE CLOAK! -->
+        <g id="s7-father-run-pos" transform="translate(490, 1325) scale(1.18)">
+          ${Art.fatherRig({ id: "s7b-father", prefix: "s7b", facing: 1, running: true, rimColor: "#FFFDF9" })}
+        </g>
+
+        <!-- Fast foreground parallax olive branch rushing past -->
+        <g filter="url(#s7b-fg-blur)">
+          ${Art.foregroundBranch({ id: "s7-run-branch", side: "right", y: 1360, color: "#253B4D", opacity: 0.55 })}
+        </g>
+      `;
+
+      const canvas = document.getElementById("s7-atmo");
+      const tl = gsap.timeline({ paused: true });
+
+      // Beat 7A: Zoom in gently as Father spots his son from afar (0.0 -> 3.45s)
+      tl.fromTo(
+        "#s7-beat-spot",
+        { scale: 1.0, x: 0 },
+        { scale: 1.12, x: -38, duration: 3.45, ease: "power2.inOut" },
+        0,
+      );
+
+      // Dynamic golden-blur cut into Beat 7B (Father RUNNING!) at t = 3.35s!
+      tl.fromTo(
+        "#s7-beat-run",
+        { opacity: 0, scale: 1.08, filter: "blur(10px)" },
+        { opacity: 1, scale: 1.0, filter: "blur(0px)", duration: 0.36, ease: "power3.out" },
+        3.35,
+      );
+      tl.to("#s7-beat-run", { scale: 1.08, x: -24, duration: 4.25, ease: "power1.inOut" }, 3.74);
+
+      // Parallax rushing landscape behind the running Father!
+      tl.fromTo("#s7-run-hills-far", { x: 40 }, { x: -120, duration: 4.65, ease: "none" }, 3.35);
+      tl.fromTo("#s7-run-hills-mid", { x: 80 }, { x: -280, duration: 4.65, ease: "none" }, 3.35);
+      tl.fromTo("#s7-run-branch", { x: 220 }, { x: -560, duration: 4.65, ease: "none" }, 3.35);
+
+      // Poetic Title (clean tl.to exit!)
+      tl.fromTo(
+        "#s7-title",
+        { opacity: 0, filter: "blur(8px)", y: 12 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.38, ease: "power3.out" },
+        0.38,
+      );
+      tl.to("#s7-title", { opacity: 0, filter: "blur(6px)", duration: 0.32, ease: "power2.in" }, 7.55);
+
+      const clock = { t: 0 };
+      function renderFrame(t) {
+        if (t < 3.55) {
+          // Beat 7A: Father recognizes son, steps eagerly forward with arm lifting in joyful emotion!
+          const rec = Math.max(0, Math.min(1, (t - 0.9) / 1.8));
+          const ease = rec * rec * (3 - 2 * rec);
+          const fPos = document.getElementById("s7-father-spot-pos");
+          const fArm = document.getElementById("s7a-father-front-arm");
+          const fBody = document.getElementById("s7a-father-body");
+          if (fPos) fPos.setAttribute("transform", `translate(${(390 + ease * 54).toFixed(1)}, 1275) scale(1.02)`);
+          if (fArm) fArm.setAttribute("transform", `translate(-14, -214) rotate(${(-ease * 74).toFixed(1)})`);
+          if (fBody) fBody.setAttribute("transform", `rotate(${(ease * 8).toFixed(1)} 0 -150)`);
+
+          // Tiny distant Son slowly walking closer along the far valley road
+          const farPos = document.getElementById("s7-distant-son");
+          if (farPos) farPos.setAttribute("transform", `translate(${(894 - t * 14).toFixed(1)}, ${(1095 + t * 5).toFixed(1)}) scale(${(0.21 + t * 0.012).toFixed(3)})`);
+        }
+
+        // Beat 7B: Father RUNNING energetically with arms reaching forward & cloak streaming!
+        const rt = Math.max(0, t - 3.35);
+        const runX = 355 + rt * 72;
+        const runPos = document.getElementById("s7-father-run-pos");
+        if (runPos) {
+          runPos.setAttribute("transform", `translate(${runX.toFixed(1)}, 1325) scale(1.18)`);
+        }
+        Art.poseWalker("s7b-father", rt * 11.4, {
+          isFather: true,
+          stride: 36,
+          armSwing: 26,
+          frontArmBase: -64, // arms opening eagerly ahead toward his son!
+          backArmBase: -48,
+          bob: 14,
+          cloakSway: 12,
+          lean: 14,
+          headTilt: -6,
+        });
+
+        // Dust clouds puff behind his running feet
+        const dust = document.getElementById("s7-run-dust");
+        if (dust) {
+          const puff = (rt * 2.4) % 1;
+          dust.setAttribute("transform", `translate(${(runX - 490 - puff * 65).toFixed(1)}, ${(-puff * 18).toFixed(1)})`);
+          dust.setAttribute("opacity", (0.68 * (1 - puff * 0.55)).toFixed(3));
+        }
+
+        const isRunning = t >= 3.35;
+        Atmo.draw(canvas, t, {
+          seed: 707,
+          rays: { originX: 800, originY: 540, color: "#D8B36A", intensity: isRunning ? 1.05 : 0.85 },
+          dust: { count: isRunning ? 60 : 42, color: "#FFFDF9", intensity: isRunning ? 0.92 : 0.7, speed: isRunning ? 1.4 : 0.85, size: 1.2 },
+          leaves: { count: isRunning ? 14 : 6, color: "#A7B7A2", altColor: "#D8B36A", dir: -1, speed: isRunning ? 1.75 : 0.75, alpha: 0.68 },
+          wind: isRunning ? { color: "#FFFDF9", intensity: 0.78, dir: -1 } : null,
+        });
+      }
+
+      tl.fromTo(clock, { t: 0 }, { t: 8.0, duration: 8.0, ease: "none", onUpdate: () => renderFrame(clock.t) }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s7"] = tl;
+      renderFrame(0);
+    })();
+  </script>
+</template>

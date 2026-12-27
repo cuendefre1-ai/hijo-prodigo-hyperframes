@@ -1,0 +1,1320 @@
+{
+  "voice": "es-MX-JorgeNeural",
+  "duration": 60,
+  "phrases": [
+    {
+      "id": "s1_a",
+      "scene": 1,
+      "start": 0.095,
+      "end": 4.85,
+      "text": "Un hijo decidió abandonar su casa y llevarse la parte de la herencia que le correspondía."
+    },
+    {
+      "id": "s2_a",
+      "scene": 2,
+      "start": 5.45,
+      "end": 10.946,
+      "text": "Lejos de casa, gastó todo buscando una vida llena de placer, amigos y libertad."
+    },
+    {
+      "id": "s3_a",
+      "scene": 3,
+      "start": 12.55,
+      "end": 14.23,
+      "text": "Pero el dinero se terminó."
+    },
+    {
+      "id": "s3_b",
+      "scene": 3,
+      "start": 14.95,
+      "end": 16.574,
+      "text": "La gente desapareció."
+    },
+    {
+      "id": "s3_c",
+      "scene": 3,
+      "start": 17.15,
+      "end": 19.637,
+      "text": "Y aquel joven quedó completamente solo."
+    },
+    {
+      "id": "s4_a",
+      "scene": 4,
+      "start": 20.45,
+      "end": 26.138,
+      "text": "Llegó tan bajo que terminó cuidando animales y deseando comer lo que otros ni siquiera querían."
+    },
+    {
+      "id": "s5_a",
+      "scene": 5,
+      "start": 28.15,
+      "end": 30.999,
+      "text": "Fue entonces cuando recordó la casa de su padre."
+    },
+    {
+      "id": "s5_b",
+      "scene": 5,
+      "start": 31.25,
+      "end": 35.62,
+      "text": "Allí, incluso los trabajadores tenían alimento y un lugar donde dormir."
+    },
+    {
+      "id": "s6_a",
+      "scene": 6,
+      "start": 36.35,
+      "end": 37.807,
+      "text": "Decidió regresar."
+    },
+    {
+      "id": "s6_b",
+      "scene": 6,
+      "start": 38.408,
+      "end": 43.6,
+      "text": "No para exigir sus derechos, sino para pedir perdón y reconocer que se había equivocado."
+    },
+    {
+      "id": "s7_a",
+      "scene": 7,
+      "start": 44.4,
+      "end": 47.348,
+      "text": "Cuando todavía estaba lejos, su padre lo vio."
+    },
+    {
+      "id": "s7_b",
+      "scene": 7,
+      "start": 47.75,
+      "end": 50.654,
+      "text": "Y en lugar de rechazarlo, corrió hacia él."
+    },
+    {
+      "id": "s8_a",
+      "scene": 8,
+      "start": 51.65,
+      "end": 55.225,
+      "text": "El hijo volvió esperando un castigo, pero encontró un abrazo."
+    },
+    {
+      "id": "s9_a",
+      "scene": 9,
+      "start": 55.4,
+      "end": 59.66,
+      "text": "Tal vez te has alejado, pero tu historia no tiene que terminar lejos de casa."
+    }
+  ],
+  "groups": [
+    {
+      "id": "cap_0",
+      "scene": 1,
+      "start": 0.15,
+      "end": 1.527,
+      "words": [
+        {
+          "id": "w_1_0",
+          "text": "Un",
+          "start": 0.135,
+          "end": 0.293,
+          "highlight": false
+        },
+        {
+          "id": "w_1_1",
+          "text": "hijo",
+          "start": 0.305,
+          "end": 0.523,
+          "highlight": false
+        },
+        {
+          "id": "w_1_2",
+          "text": "decidió",
+          "start": 0.535,
+          "end": 0.972,
+          "highlight": false
+        },
+        {
+          "id": "w_1_3",
+          "text": "abandonar",
+          "start": 0.984,
+          "end": 1.47,
+          "highlight": false
+        },
+        {
+          "id": "w_1_4",
+          "text": "su",
+          "start": 1.482,
+          "end": 1.615,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_1",
+      "scene": 1,
+      "start": 1.567,
+      "end": 3.008,
+      "words": [
+        {
+          "id": "w_2_0",
+          "text": "casa",
+          "start": 1.627,
+          "end": 1.992,
+          "highlight": false
+        },
+        {
+          "id": "w_2_1",
+          "text": "y",
+          "start": 2.004,
+          "end": 2.064,
+          "highlight": false
+        },
+        {
+          "id": "w_2_2",
+          "text": "llevarse",
+          "start": 2.077,
+          "end": 2.526,
+          "highlight": false
+        },
+        {
+          "id": "w_2_3",
+          "text": "la",
+          "start": 2.538,
+          "end": 2.635,
+          "highlight": false
+        },
+        {
+          "id": "w_2_4",
+          "text": "parte",
+          "start": 2.647,
+          "end": 2.962,
+          "highlight": false
+        },
+        {
+          "id": "w_2_5",
+          "text": "de",
+          "start": 2.975,
+          "end": 3.096,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_2",
+      "scene": 1,
+      "start": 3.048,
+      "end": 4.95,
+      "words": [
+        {
+          "id": "w_3_0",
+          "text": "la",
+          "start": 3.108,
+          "end": 3.217,
+          "highlight": false
+        },
+        {
+          "id": "w_3_1",
+          "text": "herencia",
+          "start": 3.229,
+          "end": 3.642,
+          "highlight": false
+        },
+        {
+          "id": "w_3_2",
+          "text": "que",
+          "start": 3.654,
+          "end": 3.788,
+          "highlight": false
+        },
+        {
+          "id": "w_3_3",
+          "text": "le",
+          "start": 3.8,
+          "end": 3.897,
+          "highlight": false
+        },
+        {
+          "id": "w_3_4",
+          "text": "correspondía.",
+          "start": 3.909,
+          "end": 4.71,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_3",
+      "scene": 2,
+      "start": 5.43,
+      "end": 6.677,
+      "words": [
+        {
+          "id": "w_4_0",
+          "text": "Lejos",
+          "start": 5.49,
+          "end": 5.937,
+          "highlight": false
+        },
+        {
+          "id": "w_4_1",
+          "text": "de",
+          "start": 5.951,
+          "end": 6.043,
+          "highlight": false
+        },
+        {
+          "id": "w_4_2",
+          "text": "casa,",
+          "start": 6.056,
+          "end": 6.437,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_4",
+      "scene": 2,
+      "start": 6.733,
+      "end": 8.39,
+      "words": [
+        {
+          "id": "w_5_0",
+          "text": "gastó",
+          "start": 6.793,
+          "end": 7.135,
+          "highlight": false
+        },
+        {
+          "id": "w_5_1",
+          "text": "todo",
+          "start": 7.148,
+          "end": 7.451,
+          "highlight": false
+        },
+        {
+          "id": "w_5_2",
+          "text": "buscando",
+          "start": 7.464,
+          "end": 7.977,
+          "highlight": false
+        },
+        {
+          "id": "w_5_3",
+          "text": "una",
+          "start": 7.99,
+          "end": 8.187,
+          "highlight": false
+        },
+        {
+          "id": "w_5_4",
+          "text": "vida",
+          "start": 8.201,
+          "end": 8.477,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_5",
+      "scene": 2,
+      "start": 8.43,
+      "end": 9.482,
+      "words": [
+        {
+          "id": "w_6_0",
+          "text": "llena",
+          "start": 8.49,
+          "end": 8.779,
+          "highlight": false
+        },
+        {
+          "id": "w_6_1",
+          "text": "de",
+          "start": 8.793,
+          "end": 8.924,
+          "highlight": false
+        },
+        {
+          "id": "w_6_2",
+          "text": "placer,",
+          "start": 8.937,
+          "end": 9.345,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_6",
+      "scene": 2,
+      "start": 9.522,
+      "end": 11.046,
+      "words": [
+        {
+          "id": "w_7_0",
+          "text": "amigos",
+          "start": 9.582,
+          "end": 10.069,
+          "highlight": false
+        },
+        {
+          "id": "w_7_1",
+          "text": "y",
+          "start": 10.082,
+          "end": 10.135,
+          "highlight": false
+        },
+        {
+          "id": "w_7_2",
+          "text": "libertad.",
+          "start": 10.148,
+          "end": 10.806,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_7",
+      "scene": 3,
+      "start": 12.53,
+      "end": 14.33,
+      "words": [
+        {
+          "id": "w_8_0",
+          "text": "Pero",
+          "start": 12.59,
+          "end": 12.826,
+          "highlight": false
+        },
+        {
+          "id": "w_8_1",
+          "text": "el",
+          "start": 12.84,
+          "end": 12.909,
+          "highlight": false
+        },
+        {
+          "id": "w_8_2",
+          "text": "dinero",
+          "start": 12.923,
+          "end": 13.326,
+          "highlight": false
+        },
+        {
+          "id": "w_8_3",
+          "text": "se",
+          "start": 13.34,
+          "end": 13.507,
+          "highlight": false
+        },
+        {
+          "id": "w_8_4",
+          "text": "terminó.",
+          "start": 13.521,
+          "end": 14.09,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_8",
+      "scene": 3,
+      "start": 14.93,
+      "end": 16.674,
+      "words": [
+        {
+          "id": "w_9_0",
+          "text": "La",
+          "start": 14.99,
+          "end": 15.184,
+          "highlight": false
+        },
+        {
+          "id": "w_9_1",
+          "text": "gente",
+          "start": 15.198,
+          "end": 15.559,
+          "highlight": false
+        },
+        {
+          "id": "w_9_2",
+          "text": "desapareció.",
+          "start": 15.573,
+          "end": 16.434,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_9",
+      "scene": 3,
+      "start": 17.13,
+      "end": 19.737,
+      "words": [
+        {
+          "id": "w_10_0",
+          "text": "Y",
+          "start": 17.19,
+          "end": 17.345,
+          "highlight": false
+        },
+        {
+          "id": "w_10_1",
+          "text": "aquel",
+          "start": 17.358,
+          "end": 17.654,
+          "highlight": false
+        },
+        {
+          "id": "w_10_2",
+          "text": "joven",
+          "start": 17.667,
+          "end": 18.015,
+          "highlight": false
+        },
+        {
+          "id": "w_10_3",
+          "text": "quedó",
+          "start": 18.028,
+          "end": 18.311,
+          "highlight": false
+        },
+        {
+          "id": "w_10_4",
+          "text": "completamente",
+          "start": 18.324,
+          "end": 19.071,
+          "highlight": false
+        },
+        {
+          "id": "w_10_5",
+          "text": "solo.",
+          "start": 19.084,
+          "end": 19.497,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "cap_10",
+      "scene": 4,
+      "start": 20.43,
+      "end": 22.382,
+      "words": [
+        {
+          "id": "w_11_0",
+          "text": "Llegó",
+          "start": 20.49,
+          "end": 20.847,
+          "highlight": false
+        },
+        {
+          "id": "w_11_1",
+          "text": "tan",
+          "start": 20.861,
+          "end": 21.081,
+          "highlight": false
+        },
+        {
+          "id": "w_11_2",
+          "text": "bajo",
+          "start": 21.094,
+          "end": 21.383,
+          "highlight": false
+        },
+        {
+          "id": "w_11_3",
+          "text": "que",
+          "start": 21.397,
+          "end": 21.534,
+          "highlight": false
+        },
+        {
+          "id": "w_11_4",
+          "text": "terminó",
+          "start": 21.548,
+          "end": 22.001,
+          "highlight": false
+        },
+        {
+          "id": "w_11_5",
+          "text": "cuidando",
+          "start": 22.015,
+          "end": 22.468,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_11",
+      "scene": 4,
+      "start": 22.422,
+      "end": 24.167,
+      "words": [
+        {
+          "id": "w_12_0",
+          "text": "animales",
+          "start": 22.482,
+          "end": 23.086,
+          "highlight": false
+        },
+        {
+          "id": "w_12_1",
+          "text": "y",
+          "start": 23.1,
+          "end": 23.169,
+          "highlight": false
+        },
+        {
+          "id": "w_12_2",
+          "text": "deseando",
+          "start": 23.182,
+          "end": 23.718,
+          "highlight": false
+        },
+        {
+          "id": "w_12_3",
+          "text": "comer",
+          "start": 23.732,
+          "end": 24.116,
+          "highlight": false
+        },
+        {
+          "id": "w_12_4",
+          "text": "lo",
+          "start": 24.13,
+          "end": 24.254,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_12",
+      "scene": 4,
+      "start": 24.207,
+      "end": 26.238,
+      "words": [
+        {
+          "id": "w_13_0",
+          "text": "que",
+          "start": 24.267,
+          "end": 24.405,
+          "highlight": false
+        },
+        {
+          "id": "w_13_1",
+          "text": "otros",
+          "start": 24.419,
+          "end": 24.817,
+          "highlight": false
+        },
+        {
+          "id": "w_13_2",
+          "text": "ni",
+          "start": 24.831,
+          "end": 24.941,
+          "highlight": false
+        },
+        {
+          "id": "w_13_3",
+          "text": "siquiera",
+          "start": 24.954,
+          "end": 25.435,
+          "highlight": false
+        },
+        {
+          "id": "w_13_4",
+          "text": "querían.",
+          "start": 25.449,
+          "end": 25.998,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_13",
+      "scene": 5,
+      "start": 28.13,
+      "end": 29.613,
+      "words": [
+        {
+          "id": "w_14_0",
+          "text": "Fue",
+          "start": 28.19,
+          "end": 28.398,
+          "highlight": false
+        },
+        {
+          "id": "w_14_1",
+          "text": "entonces",
+          "start": 28.411,
+          "end": 28.971,
+          "highlight": false
+        },
+        {
+          "id": "w_14_2",
+          "text": "cuando",
+          "start": 28.984,
+          "end": 29.258,
+          "highlight": false
+        },
+        {
+          "id": "w_14_3",
+          "text": "recordó",
+          "start": 29.271,
+          "end": 29.7,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_14",
+      "scene": 5,
+      "start": 29.653,
+      "end": 31.099,
+      "words": [
+        {
+          "id": "w_15_0",
+          "text": "la",
+          "start": 29.713,
+          "end": 29.831,
+          "highlight": false
+        },
+        {
+          "id": "w_15_1",
+          "text": "casa",
+          "start": 29.844,
+          "end": 30.156,
+          "highlight": false
+        },
+        {
+          "id": "w_15_2",
+          "text": "de",
+          "start": 30.169,
+          "end": 30.286,
+          "highlight": false
+        },
+        {
+          "id": "w_15_3",
+          "text": "su",
+          "start": 30.299,
+          "end": 30.43,
+          "highlight": false
+        },
+        {
+          "id": "w_15_4",
+          "text": "padre.",
+          "start": 30.443,
+          "end": 30.859,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_15",
+      "scene": 5,
+      "start": 31.23,
+      "end": 33.178,
+      "words": [
+        {
+          "id": "w_16_0",
+          "text": "Allí,",
+          "start": 31.29,
+          "end": 31.695,
+          "highlight": false
+        },
+        {
+          "id": "w_16_1",
+          "text": "incluso",
+          "start": 31.992,
+          "end": 32.409,
+          "highlight": false
+        },
+        {
+          "id": "w_16_2",
+          "text": "los",
+          "start": 32.421,
+          "end": 32.576,
+          "highlight": false
+        },
+        {
+          "id": "w_16_3",
+          "text": "trabajadores",
+          "start": 32.588,
+          "end": 33.266,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_16",
+      "scene": 5,
+      "start": 33.218,
+      "end": 34.88,
+      "words": [
+        {
+          "id": "w_17_0",
+          "text": "tenían",
+          "start": 33.278,
+          "end": 33.635,
+          "highlight": false
+        },
+        {
+          "id": "w_17_1",
+          "text": "alimento",
+          "start": 33.647,
+          "end": 34.183,
+          "highlight": false
+        },
+        {
+          "id": "w_17_2",
+          "text": "y",
+          "start": 34.195,
+          "end": 34.29,
+          "highlight": false
+        },
+        {
+          "id": "w_17_3",
+          "text": "un",
+          "start": 34.302,
+          "end": 34.409,
+          "highlight": false
+        },
+        {
+          "id": "w_17_4",
+          "text": "lugar",
+          "start": 34.421,
+          "end": 34.73,
+          "highlight": false
+        },
+        {
+          "id": "w_17_5",
+          "text": "donde",
+          "start": 34.742,
+          "end": 34.969,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_17",
+      "scene": 5,
+      "start": 34.92,
+      "end": 35.72,
+      "words": [
+        {
+          "id": "w_18_0",
+          "text": "dormir.",
+          "start": 34.98,
+          "end": 35.48,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_18",
+      "scene": 6,
+      "start": 36.33,
+      "end": 37.907,
+      "words": [
+        {
+          "id": "w_19_0",
+          "text": "Decidió",
+          "start": 36.39,
+          "end": 36.947,
+          "highlight": false
+        },
+        {
+          "id": "w_19_1",
+          "text": "regresar.",
+          "start": 36.961,
+          "end": 37.667,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "cap_19",
+      "scene": 6,
+      "start": 38.388,
+      "end": 40.142,
+      "words": [
+        {
+          "id": "w_20_0",
+          "text": "No",
+          "start": 38.448,
+          "end": 38.67,
+          "highlight": false
+        },
+        {
+          "id": "w_20_1",
+          "text": "para",
+          "start": 38.683,
+          "end": 38.868,
+          "highlight": false
+        },
+        {
+          "id": "w_20_2",
+          "text": "exigir",
+          "start": 38.881,
+          "end": 39.314,
+          "highlight": false
+        },
+        {
+          "id": "w_20_3",
+          "text": "sus",
+          "start": 39.326,
+          "end": 39.512,
+          "highlight": false
+        },
+        {
+          "id": "w_20_4",
+          "text": "derechos,",
+          "start": 39.524,
+          "end": 39.995,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_20",
+      "scene": 6,
+      "start": 40.182,
+      "end": 42.11,
+      "words": [
+        {
+          "id": "w_21_0",
+          "text": "sino",
+          "start": 40.242,
+          "end": 40.552,
+          "highlight": false
+        },
+        {
+          "id": "w_21_1",
+          "text": "para",
+          "start": 40.564,
+          "end": 40.787,
+          "highlight": false
+        },
+        {
+          "id": "w_21_2",
+          "text": "pedir",
+          "start": 40.799,
+          "end": 41.121,
+          "highlight": false
+        },
+        {
+          "id": "w_21_3",
+          "text": "perdón",
+          "start": 41.133,
+          "end": 41.517,
+          "highlight": true
+        },
+        {
+          "id": "w_21_4",
+          "text": "y",
+          "start": 41.529,
+          "end": 41.591,
+          "highlight": false
+        },
+        {
+          "id": "w_21_5",
+          "text": "reconocer",
+          "start": 41.604,
+          "end": 42.198,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_21",
+      "scene": 6,
+      "start": 42.15,
+      "end": 43.7,
+      "words": [
+        {
+          "id": "w_22_0",
+          "text": "que",
+          "start": 42.21,
+          "end": 42.334,
+          "highlight": false
+        },
+        {
+          "id": "w_22_1",
+          "text": "se",
+          "start": 42.346,
+          "end": 42.47,
+          "highlight": false
+        },
+        {
+          "id": "w_22_2",
+          "text": "había",
+          "start": 42.482,
+          "end": 42.742,
+          "highlight": false
+        },
+        {
+          "id": "w_22_3",
+          "text": "equivocado.",
+          "start": 42.755,
+          "end": 43.46,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_22",
+      "scene": 7,
+      "start": 44.38,
+      "end": 46.113,
+      "words": [
+        {
+          "id": "w_23_0",
+          "text": "Cuando",
+          "start": 44.44,
+          "end": 44.733,
+          "highlight": false
+        },
+        {
+          "id": "w_23_1",
+          "text": "todavía",
+          "start": 44.746,
+          "end": 45.218,
+          "highlight": false
+        },
+        {
+          "id": "w_23_2",
+          "text": "estaba",
+          "start": 45.231,
+          "end": 45.562,
+          "highlight": false
+        },
+        {
+          "id": "w_23_3",
+          "text": "lejos,",
+          "start": 45.575,
+          "end": 45.983,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_23",
+      "scene": 7,
+      "start": 46.153,
+      "end": 47.448,
+      "words": [
+        {
+          "id": "w_24_0",
+          "text": "su",
+          "start": 46.213,
+          "end": 46.417,
+          "highlight": false
+        },
+        {
+          "id": "w_24_1",
+          "text": "padre",
+          "start": 46.43,
+          "end": 46.787,
+          "highlight": false
+        },
+        {
+          "id": "w_24_2",
+          "text": "lo",
+          "start": 46.8,
+          "end": 46.889,
+          "highlight": false
+        },
+        {
+          "id": "w_24_3",
+          "text": "vio.",
+          "start": 46.902,
+          "end": 47.208,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_24",
+      "scene": 7,
+      "start": 47.73,
+      "end": 49.427,
+      "words": [
+        {
+          "id": "w_25_0",
+          "text": "Y",
+          "start": 47.79,
+          "end": 47.974,
+          "highlight": false
+        },
+        {
+          "id": "w_25_1",
+          "text": "en",
+          "start": 47.987,
+          "end": 48.08,
+          "highlight": false
+        },
+        {
+          "id": "w_25_2",
+          "text": "lugar",
+          "start": 48.093,
+          "end": 48.395,
+          "highlight": false
+        },
+        {
+          "id": "w_25_3",
+          "text": "de",
+          "start": 48.408,
+          "end": 48.514,
+          "highlight": false
+        },
+        {
+          "id": "w_25_4",
+          "text": "rechazarlo,",
+          "start": 48.527,
+          "end": 49.277,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_25",
+      "scene": 7,
+      "start": 49.467,
+      "end": 50.754,
+      "words": [
+        {
+          "id": "w_26_0",
+          "text": "corrió",
+          "start": 49.527,
+          "end": 49.922,
+          "highlight": false
+        },
+        {
+          "id": "w_26_1",
+          "text": "hacia",
+          "start": 49.935,
+          "end": 50.264,
+          "highlight": false
+        },
+        {
+          "id": "w_26_2",
+          "text": "él.",
+          "start": 50.277,
+          "end": 50.514,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_26",
+      "scene": 8,
+      "start": 51.63,
+      "end": 52.938,
+      "words": [
+        {
+          "id": "w_27_0",
+          "text": "El",
+          "start": 51.69,
+          "end": 51.886,
+          "highlight": false
+        },
+        {
+          "id": "w_27_1",
+          "text": "hijo",
+          "start": 51.898,
+          "end": 52.107,
+          "highlight": false
+        },
+        {
+          "id": "w_27_2",
+          "text": "volvió",
+          "start": 52.119,
+          "end": 52.425,
+          "highlight": true
+        },
+        {
+          "id": "w_27_3",
+          "text": "esperando",
+          "start": 52.438,
+          "end": 52.903,
+          "highlight": true
+        },
+        {
+          "id": "w_27_4",
+          "text": "un",
+          "start": 52.916,
+          "end": 53.026,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_27",
+      "scene": 8,
+      "start": 52.978,
+      "end": 55.325,
+      "words": [
+        {
+          "id": "w_28_0",
+          "text": "castigo,",
+          "start": 53.038,
+          "end": 53.565,
+          "highlight": false
+        },
+        {
+          "id": "w_28_1",
+          "text": "pero",
+          "start": 53.835,
+          "end": 54.006,
+          "highlight": false
+        },
+        {
+          "id": "w_28_2",
+          "text": "encontró",
+          "start": 54.018,
+          "end": 54.46,
+          "highlight": false
+        },
+        {
+          "id": "w_28_3",
+          "text": "un",
+          "start": 54.472,
+          "end": 54.619,
+          "highlight": false
+        },
+        {
+          "id": "w_28_4",
+          "text": "abrazo.",
+          "start": 54.631,
+          "end": 55.085,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "id": "cap_28",
+      "scene": 9,
+      "start": 55.38,
+      "end": 56.779,
+      "words": [
+        {
+          "id": "w_29_0",
+          "text": "Tal",
+          "start": 55.44,
+          "end": 55.629,
+          "highlight": false
+        },
+        {
+          "id": "w_29_1",
+          "text": "vez",
+          "start": 55.64,
+          "end": 55.841,
+          "highlight": false
+        },
+        {
+          "id": "w_29_2",
+          "text": "te",
+          "start": 55.853,
+          "end": 55.959,
+          "highlight": false
+        },
+        {
+          "id": "w_29_3",
+          "text": "has",
+          "start": 55.971,
+          "end": 56.112,
+          "highlight": false
+        },
+        {
+          "id": "w_29_4",
+          "text": "alejado,",
+          "start": 56.124,
+          "end": 56.607,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_29",
+      "scene": 9,
+      "start": 56.819,
+      "end": 58.111,
+      "words": [
+        {
+          "id": "w_30_0",
+          "text": "pero",
+          "start": 56.879,
+          "end": 57.079,
+          "highlight": false
+        },
+        {
+          "id": "w_30_1",
+          "text": "tu",
+          "start": 57.091,
+          "end": 57.185,
+          "highlight": false
+        },
+        {
+          "id": "w_30_2",
+          "text": "historia",
+          "start": 57.197,
+          "end": 57.598,
+          "highlight": false
+        },
+        {
+          "id": "w_30_3",
+          "text": "no",
+          "start": 57.61,
+          "end": 57.787,
+          "highlight": false
+        },
+        {
+          "id": "w_30_4",
+          "text": "tiene",
+          "start": 57.798,
+          "end": 58.058,
+          "highlight": false
+        },
+        {
+          "id": "w_30_5",
+          "text": "que",
+          "start": 58.07,
+          "end": 58.199,
+          "highlight": false
+        }
+      ]
+    },
+    {
+      "id": "cap_30",
+      "scene": 9,
+      "start": 58.151,
+      "end": 59.76,
+      "words": [
+        {
+          "id": "w_31_0",
+          "text": "terminar",
+          "start": 58.211,
+          "end": 58.671,
+          "highlight": false
+        },
+        {
+          "id": "w_31_1",
+          "text": "lejos",
+          "start": 58.683,
+          "end": 59.025,
+          "highlight": false
+        },
+        {
+          "id": "w_31_2",
+          "text": "de",
+          "start": 59.037,
+          "end": 59.119,
+          "highlight": false
+        },
+        {
+          "id": "w_31_3",
+          "text": "casa.",
+          "start": 59.131,
+          "end": 59.52,
+          "highlight": false
+        }
+      ]
+    }
+  ]
+}

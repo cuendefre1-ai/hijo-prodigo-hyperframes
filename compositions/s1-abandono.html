@@ -1,0 +1,243 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #253B4D;
+    }
+    #s1-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 940px;
+    }
+    #s1-title-1,
+    #s1-title-2 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <!-- Camera wrapper for slow dramatic push-in & depth shift -->
+    <div id="s1-camera" data-layout-ignore="true">
+      <svg id="s1-world" viewBox="0 225 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
+    </div>
+
+    <!-- Deterministic atmosphere canvas (golden dust, dusk god-rays, gentle wind leaves) -->
+    <canvas id="s1-atmo" class="atmo-canvas" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <!-- Foreground parallax olive branch silhouette -->
+    <svg id="s1-fg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;z-index:28;pointer-events:none;" data-layout-ignore="true"></svg>
+
+    <div class="scrim-top" data-layout-ignore="true"></div>
+    <div class="scrim-bottom" data-layout-ignore="true"></div>
+    <div class="cinema-vignette" data-layout-ignore="true"></div>
+
+    <!-- Opening Retention Hooks (Frame 0 ALREADY visible -> NEVER blank!) -->
+    <div class="story-title-band">
+      <div id="s1-title-1" class="story-title">
+        <span class="gold">Se fue</span> pensando que no necesitaba a su padre.
+      </div>
+      <div id="s1-title-2" class="story-title" style="opacity: 0;">
+        Pero cuando lo perdió todo… descubrió quién todavía lo <span class="gold">esperaba</span>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const Art = window.ProdigalArt;
+      const Atmo = window.ProdigalAtmosphere;
+
+      const worldSvg = document.getElementById("s1-world");
+      worldSvg.innerHTML = `
+        ${Art.sharedDefs("s1")}
+        <defs>
+          <linearGradient id="s1-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#253B4D" />
+            <stop offset="28%" stop-color="#586E7A" />
+            <stop offset="56%" stop-color="#C89E7E" />
+            <stop offset="78%" stop-color="#E5C896" />
+            <stop offset="100%" stop-color="#F8F5F0" />
+          </linearGradient>
+          <radialGradient id="s1-sun" cx="76%" cy="54%" r="44%">
+            <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.95" />
+            <stop offset="30%" stop-color="#D8B36A" stop-opacity="0.65" />
+            <stop offset="72%" stop-color="#B97863" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#B97863" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="s1-ground" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#C8B296" />
+            <stop offset="35%" stop-color="#9A836B" />
+            <stop offset="100%" stop-color="#3A3839" />
+          </linearGradient>
+        </defs>
+
+        <!-- Sunset cream & muted-gold sky -->
+        <rect x="0" y="0" width="1080" height="2250" fill="url(#s1-sky)" />
+        <rect x="0" y="0" width="1080" height="2250" fill="url(#s1-sun)" />
+        <!-- Low setting sun orb -->
+        <circle cx="815" cy="1010" r="115" fill="#FFFDF9" opacity="0.62" filter="url(#s1-soft-glow)" />
+
+        <!-- Painted twilight clouds -->
+        <g id="s1-clouds" opacity="0.52">
+          <path d="M-60 660 Q140 615 320 650 Q460 620 620 665 L620 700 L-60 700 Z" fill="#F8F5F0" opacity="0.45" />
+          <path d="M520 560 Q740 515 960 555 Q1060 538 1150 568 L1150 595 L520 595 Z" fill="#E8CFA0" opacity="0.4" />
+        </g>
+
+        <!-- Parallax distant Judean hills -->
+        <g id="s1-far-hills">
+          <path d="M-80 1120 Q200 990 480 1075 Q780 995 1160 1110 L1160 2250 L-80 2250 Z" fill="#7C7A78" opacity="0.58" />
+          <path d="M-80 1175 Q270 1065 590 1145 Q880 1085 1160 1175 L1160 2250 L-80 2250 Z" fill="#77716B" opacity="0.78" />
+        </g>
+
+        <!-- Midground home terrace & departing dirt road -->
+        <g id="s1-terrace">
+          <path d="M-80 1190 Q240 1145 580 1195 Q850 1235 1160 1210 L1160 2250 L-80 2250 Z" fill="url(#s1-ground)" />
+          <!-- Winding sunset path curving away from the doorstep -->
+          <path d="M360 1220 C460 1245 570 1280 690 1335 C820 1395 960 1435 1140 1460 L1140 1580 C930 1525 750 1445 590 1370 C475 1315 360 1265 260 1235 Z" fill="#DFCEB4" opacity="0.68" />
+        </g>
+
+        <!-- Sculptural Olive Tree beside the Father's House -->
+        ${Art.oliveTree({ x: 168, y: 1218, scale: 0.92, flip: 1, shade: "warm", id: "s1-tree-left" })}
+
+        <!-- THE FATHER'S HOUSE (Iconic consistent design!) -->
+        ${Art.fathersHouse({
+          x: 345,
+          y: 1212,
+          scale: 0.94,
+          prefix: "s1",
+          doorOpen: false,
+          doorId: "s1-door-leaf",
+          glowOpacity: 0.92,
+        })}
+
+        <!-- THE ELDERLY FATHER standing quietly in the glowing arched doorway -->
+        <g id="s1-father-pos" transform="translate(362, 1216) scale(0.76)">
+          ${Art.fatherRig({ id: "s1-father", prefix: "s1", facing: 1, running: false, rimColor: "#FFFDF9" })}
+        </g>
+
+        <!-- THE YOUNG SON stepping away from home with leather travel satchel -->
+        <g id="s1-son-pos" transform="translate(515, 1265) scale(0.86)">
+          ${Art.sonRig({ id: "s1-son", prefix: "s1", worn: false, hasBag: true, bagFull: true, mood: "eager", facing: 1, rimColor: "#FFFDF9" })}
+        </g>
+
+        <!-- Long stretching dusk shadow cast by the departing Son -->
+        <ellipse id="s1-son-long-shadow" cx="445" cy="1272" rx="95" ry="12" fill="#202124" opacity="0.22" />
+      `;
+
+      const fgSvg = document.getElementById("s1-fg");
+      fgSvg.innerHTML = `
+        ${Art.sharedDefs("s1fg")}
+        <g filter="url(#s1fg-fg-blur)">
+          ${Art.foregroundBranch({ id: "s1-branch-r", side: "right", y: 128, color: "#253B4D", opacity: 0.56 })}
+        </g>
+      `;
+
+      const canvas = document.getElementById("s1-atmo");
+      const doorLeaf = document.getElementById("s1-door-leaf");
+      const fatherArm = document.getElementById("s1-father-front-arm");
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Camera: gentle atmospheric zoom & slight pan following the departure
+      tl.fromTo(
+        "#s1-camera",
+        { scale: 1.0, x: 0, y: 0 },
+        { scale: 1.08, x: -24, y: -22, duration: 5.0, ease: "power1.inOut" },
+        0,
+      );
+
+      // Parallax foreground branch & distant clouds
+      tl.fromTo("#s1-branch-r", { x: 0, rotation: 0 }, { x: 42, rotation: -3.5, duration: 5.0, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s1-clouds", { x: 0 }, { x: 46, duration: 5.0, ease: "none" }, 0);
+
+      // Retention Hook 1 ALREADY visible at Frame 0, cleanly blur-swaps to Hook 2 with comfortable read time!
+      tl.set("#s1-title-1", { opacity: 1, y: 0, filter: "blur(0px)" }, 0);
+      tl.to("#s1-title-1", { opacity: 0, filter: "blur(8px)", y: -12, duration: 0.24, ease: "power2.in" }, 1.82);
+      tl.fromTo(
+        "#s1-title-2",
+        { opacity: 0, filter: "blur(8px)", y: 14 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "power3.out" },
+        2.06,
+      );
+      tl.to("#s1-title-2", { opacity: 0, duration: 0.2, ease: "power2.in" }, 4.78);
+
+      // Continuous deterministic character & atmosphere engine driven by timeline clock
+      const clock = { t: 0 };
+      function renderFrame(t) {
+        // 1. Wooden door swings open smoothly between 0.1s and 1.15s
+        const doorProg = Math.max(0, Math.min(1, (t - 0.1) / 1.05));
+        const doorEase = 1 - Math.pow(1 - doorProg, 3);
+        const doorScaleX = 1 - doorEase * 0.72;
+        if (doorLeaf) {
+          doorLeaf.setAttribute("transform", `translate(-52, 0) scale(${doorScaleX.toFixed(3)}, 1) translate(52, 0)`);
+        }
+
+        // 2. Son walks eagerly away from home along the curved dusk road
+        const walkT = Math.max(0, t - 0.35);
+        const sonX = 515 + walkT * 74;
+        const sonY = 1265 + walkT * 26;
+        const sonScale = 0.86 + walkT * 0.025;
+        const sonPos = document.getElementById("s1-son-pos");
+        if (sonPos) {
+          sonPos.setAttribute("transform", `translate(${sonX.toFixed(1)}, ${sonY.toFixed(1)}) scale(${sonScale.toFixed(3)})`);
+        }
+        const longShadow = document.getElementById("s1-son-long-shadow");
+        if (longShadow) {
+          longShadow.setAttribute("cx", (sonX - 65).toFixed(1));
+          longShadow.setAttribute("cy", (sonY + 6).toFixed(1));
+        }
+
+        Art.poseWalker("s1-son", walkT * 5.8, {
+          stride: 22,
+          armSwing: 18,
+          bob: 6,
+          cloakSway: 8 + Math.sin(t * 2.2) * 3,
+          lean: 4,
+          headTilt: -4,
+        });
+
+        // 3. Father gently lifts one sorrowful hand watching him leave
+        const handProg = Math.max(0, Math.min(1, (t - 1.5) / 1.4));
+        const handEase = handProg * handProg * (3 - 2 * handProg);
+        if (fatherArm) {
+          fatherArm.setAttribute("transform", `translate(-14, -214) rotate(${(-handEase * 32).toFixed(2)})`);
+        }
+
+        // 4. Atmosphere (sunset god rays, sunlit dust, drifting leaves)
+        Atmo.draw(canvas, t, {
+          seed: 101,
+          rays: { originX: 815, originY: 735, color: "#D8B36A", intensity: 0.9 },
+          dust: { count: 44, color: "#FFFDF9", intensity: 0.72, speed: 0.75, size: 1.0 },
+          leaves: { count: 6, color: "#A7B7A2", altColor: "#B97863", dir: 1, speed: 0.65, alpha: 0.55 },
+          shadowDrift: { alpha: 0.1, speed: 35 },
+        });
+      }
+
+      tl.fromTo(
+        clock,
+        { t: 0 },
+        {
+          t: 5.0,
+          duration: 5.0,
+          ease: "none",
+          onUpdate: () => renderFrame(clock.t),
+        },
+        0,
+      );
+
+      // Register timeline AFTER all tweens!
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1"] = tl;
+      renderFrame(0);
+    })();
+  </script>
+</template>

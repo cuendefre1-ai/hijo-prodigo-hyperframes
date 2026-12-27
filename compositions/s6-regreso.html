@@ -1,0 +1,181 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #253B4D;
+    }
+    #s6-camera {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 1040px;
+    }
+    #s6-title,
+    #s6-question {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-camera" data-layout-ignore="true">
+      <svg id="s6-world" viewBox="0 225 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;"></svg>
+    </div>
+
+    <canvas id="s6-atmo" class="atmo-canvas" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <svg id="s6-fg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;z-index:28;pointer-events:none;" data-layout-ignore="true"></svg>
+
+    <div class="scrim-top" data-layout-ignore="true"></div>
+    <div class="scrim-bottom" data-layout-ignore="true"></div>
+    <div class="cinema-vignette" data-layout-ignore="true"></div>
+
+    <div class="story-title-band">
+      <div id="s6-title" class="story-title" style="opacity: 0;">
+        Volvió sin exigir nada.
+      </div>
+      <div id="s6-question" style="opacity: 0; padding-top: 24px;">
+        <span class="story-question">¿Volvería a ser recibido?</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const Art = window.ProdigalArt;
+      const Atmo = window.ProdigalAtmosphere;
+
+      document.getElementById("s6-world").innerHTML = `
+        ${Art.sharedDefs("s6")}
+        <defs>
+          <linearGradient id="s6-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#253B4D" />
+            <stop offset="38%" stop-color="#607D8B" />
+            <stop offset="68%" stop-color="#C8B498" />
+            <stop offset="86%" stop-color="#E7CD97" />
+            <stop offset="100%" stop-color="#F8F5F0" />
+          </linearGradient>
+          <radialGradient id="s6-dawn" cx="80%" cy="53%" r="48%">
+            <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.96" />
+            <stop offset="28%" stop-color="#D8B36A" stop-opacity="0.72" />
+            <stop offset="65%" stop-color="#B97863" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#D8B36A" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Dawn sky breaking gently from cool slate into soft golden horizon -->
+        <rect x="0" y="0" width="1080" height="2250" fill="url(#s6-sky)" />
+        <rect id="s6-dawn-glow" x="0" y="0" width="1080" height="2250" fill="url(#s6-dawn)" opacity="0.65" />
+        <circle id="s6-horizon-sun" cx="865" cy="1000" r="105" fill="#FFFDF9" opacity="0.78" filter="url(#s6-soft-glow)" />
+
+        <!-- Far gentle ridge with the tiny glowing Father's House beckoning in the distance -->
+        <g id="s6-far-ridge">
+          <path d="M-80 1055 Q240 995 560 1045 Q840 965 1160 1035 L1160 2250 L-80 2250 Z" fill="#6F8287" opacity="0.78" />
+          <g transform="translate(868, 995) scale(0.24)">
+            ${Art.fathersHouse({ x: 0, y: 0, scale: 1, prefix: "s6", doorOpen: true, doorId: "s6-tiny-door", glowOpacity: 0.98 })}
+          </g>
+        </g>
+
+        <!-- Midground sage-green & muted-earth hills -->
+        <g id="s6-mid-hills">
+          <path d="M-80 1120 Q290 1055 620 1125 Q900 1095 1160 1140 L1160 2250 L-80 2250 Z" fill="#829281" />
+          <path d="M-80 1195 Q360 1145 740 1205 Q960 1225 1160 1195 L1160 2250 L-80 2250 Z" fill="#6B6760" />
+        </g>
+
+        <!-- Long Winding Homeward Road stretching toward the golden dawn -->
+        <path d="M862 1002 C770 1055 795 1120 620 1185 C420 1260 220 1355 -60 2200 L480 2200 C550 1440 660 1265 755 1190 C845 1120 818 1055 882 1002 Z" fill="#D5C6AE" opacity="0.74" />
+        <!-- Warm sunlit sheen along the road ahead of him -->
+        <path d="M862 1002 C770 1055 795 1120 620 1185 C500 1230 390 1280 290 1345 L495 1365 C580 1295 665 1230 755 1190 C845 1120 818 1055 882 1002 Z" fill="#D8B36A" opacity="0.28" />
+
+        <!-- Olive tree along distant roadside -->
+        ${Art.oliveTree({ x: 165, y: 1225, scale: 0.72, flip: 1, shade: "dawn", id: "s6-tree-l" })}
+
+        <!-- THE HUMBLED SON walking steadily homeward, worn tunic, head bowed in repentance -->
+        <g id="s6-son-pos" transform="translate(275, 1345) scale(1.0)">
+          ${Art.sonRig({ id: "s6-son", prefix: "s6", worn: true, hasBag: false, mood: "repentant", facing: 1, rimColor: "#D8B36A" })}
+        </g>
+      `;
+
+      document.getElementById("s6-fg").innerHTML = `
+        ${Art.sharedDefs("s6fg")}
+        <g filter="url(#s6fg-fg-blur)">
+          ${Art.foregroundBranch({ id: "s6-branch-l", side: "left", y: 185, color: "#253B4D", opacity: 0.56 })}
+          ${Art.foregroundBranch({ id: "s6-branch-r", side: "right", y: 1380, color: "#253B4D", opacity: 0.48 })}
+        </g>
+      `;
+
+      const canvas = document.getElementById("s6-atmo");
+      const tl = gsap.timeline({ paused: true });
+
+      // Smooth tracking camera gliding forward toward the rising golden horizon
+      tl.fromTo(
+        "#s6-camera",
+        { scale: 1.0, x: 24, y: 12 },
+        { scale: 1.09, x: -34, y: -26, duration: 8.0, ease: "power1.inOut" },
+        0,
+      );
+      tl.fromTo("#s6-dawn-glow", { opacity: 0.48 }, { opacity: 0.98, duration: 8.0, ease: "power1.inOut" }, 0);
+      tl.fromTo("#s6-branch-l", { x: 0, rotation: 0 }, { x: -85, rotation: 4, duration: 8.0, ease: "none" }, 0);
+      tl.fromTo("#s6-branch-r", { x: 0, rotation: 0 }, { x: -110, rotation: -3, duration: 8.0, ease: "none" }, 0);
+
+      // Title -> Tension Question Callback (clean tl.to exits!)
+      tl.fromTo(
+        "#s6-title",
+        { opacity: 0, filter: "blur(8px)", y: 12 },
+        { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.36, ease: "power3.out" },
+        0.35,
+      );
+      tl.to("#s6-title", { opacity: 0, filter: "blur(8px)", y: -10, duration: 0.3, ease: "power2.in" }, 4.05);
+      tl.fromTo(
+        "#s6-question",
+        { opacity: 0, filter: "blur(8px)", scale: 0.96 },
+        { opacity: 1, filter: "blur(0px)", scale: 1.0, duration: 0.42, ease: "power3.out" },
+        4.45,
+      );
+      tl.to("#s6-question", { opacity: 0, duration: 0.28, ease: "power2.in" }, 7.62);
+
+      const clock = { t: 0 };
+      function renderFrame(t) {
+        // Humble slow steady walking cycle homeward up the winding road!
+        const p = t / 8.0;
+        const sonX = 270 + p * 315;
+        const sonY = 1360 - p * 125;
+        const sonScale = 1.02 - p * 0.24;
+        const sonPos = document.getElementById("s6-son-pos");
+        if (sonPos) {
+          sonPos.setAttribute("transform", `translate(${sonX.toFixed(1)}, ${sonY.toFixed(1)}) scale(${sonScale.toFixed(3)})`);
+        }
+
+        Art.poseWalker("s6-son", t * 4.4, {
+          stride: 18,
+          armSwing: 12,
+          bob: 4.5,
+          cloakSway: 10 + Math.sin(t * 2.5) * 4,
+          lean: 7,
+          headTilt: 22, // head bowed deeply in humility!
+        });
+
+        Atmo.draw(canvas, t, {
+          seed: 606,
+          rays: { originX: 865, originY: 735, color: "#D8B36A", intensity: 0.55 + p * 0.6 },
+          wind: { color: "#F8F5F0", intensity: 0.52, dir: -1 },
+          leaves: { count: 9, color: "#A7B7A2", altColor: "#D8B36A", dir: -1, speed: 0.85, alpha: 0.64 },
+          dust: { count: 38, color: "#FFFDF9", intensity: 0.52 + p * 0.38, speed: 0.65, size: 1.0 },
+        });
+      }
+
+      tl.fromTo(clock, { t: 0 }, { t: 8.0, duration: 8.0, ease: "none", onUpdate: () => renderFrame(clock.t) }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s6"] = tl;
+      renderFrame(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,150 @@
+:root {
+  --cream: #F8F5F0;
+  --warm-white: #FFFDF9;
+  --deep-blue: #253B4D;
+  --slate-blue: #607D8B;
+  --sage: #A7B7A2;
+  --soft-gold: #D8B36A;
+  --terracotta: #B97863;
+  --warm-grey: #77716B;
+  --soft-black: #202124;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", "Montserrat", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Editorial story beat titles strictly inside 9:16 universal safe zone:
+   x: 132..876 (centered at 504 -> wait: 192..888 is centered at 540!)
+   Keeping left: 192px; width: 696px centers dead-center at x=540 while
+   staying strictly inside [120, 888] safe area! */
+.story-title-band {
+  position: absolute;
+  top: 308px;
+  left: 192px;
+  width: 696px;
+  text-align: center;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.story-title {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--warm-white);
+  text-shadow:
+    0 3px 22px rgba(32, 33, 36, 0.72),
+    0 1px 4px rgba(32, 33, 36, 0.85);
+}
+
+.story-title.on-light {
+  color: var(--deep-blue);
+  text-shadow:
+    0 2px 18px rgba(248, 245, 240, 0.92),
+    0 1px 2px rgba(255, 253, 249, 0.95);
+}
+
+.story-title .gold {
+  color: #EED191;
+}
+
+.story-title.on-light .gold {
+  color: #9A7228;
+}
+
+.story-subline {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  margin-top: 14px;
+  text-shadow:
+    0 2px 16px rgba(32, 33, 36, 0.78),
+    0 1px 3px rgba(32, 33, 36, 0.88);
+}
+
+.story-question {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--soft-gold);
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 3px 20px rgba(32, 33, 36, 0.88),
+    0 1px 4px rgba(32, 33, 36, 0.92);
+}
+
+/* Soft natural top & bottom gradient scrims so typography reads effortlessly on phone screens */
+.scrim-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1080px;
+  height: 640px;
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 27, 32, 0.72) 0%,
+    rgba(24, 27, 32, 0.46) 52%,
+    rgba(24, 27, 32, 0) 100%
+  );
+  z-index: 30;
+  pointer-events: none;
+}
+
+.scrim-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1080px;
+  height: 920px;
+  background: linear-gradient(
+    to top,
+    rgba(24, 27, 32, 0.80) 0%,
+    rgba(24, 27, 32, 0.50) 56%,
+    rgba(24, 27, 32, 0) 100%
+  );
+  z-index: 30;
+  pointer-events: none;
+}
+
+.cinema-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 74% 66% at 50% 48%,
+    rgba(32, 33, 36, 0) 48%,
+    rgba(32, 33, 36, 0.42) 100%
+  );
+  z-index: 32;
+  pointer-events: none;
+}
+
+.scene-stage {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+}
+
+.atmo-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1920px;
+  z-index: 26;
+  pointer-events: none;
+}
